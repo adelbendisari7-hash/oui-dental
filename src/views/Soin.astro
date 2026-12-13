@@ -10,6 +10,7 @@ import type { Service } from '../data/services';
 import { memberById } from '../data/team';
 import { casesFor } from '../data/cases';
 import { reviewsFor } from '../data/reviews';
+import { services } from '../data/services';
 import Reviews from '../components/Reviews.astro';
 
 interface Props { lang: Lang; service: Service }
@@ -20,6 +21,7 @@ const c = service[lang];
 const docs = service.practitioners.map(memberById).filter(Boolean);
 const related = casesFor(service.slug);
 const said = reviewsFor(service.slug);
+const others = services.filter((o) => o.slug !== service.slug);
 const path = `/soins/${service.slug}`;
 const waText = fr ? `Bonjour, je souhaite un rendez-vous pour : ${c.name}.` : `السلام عليكم، أود حجز موعد لـ: ${c.name}.`;
 
@@ -76,7 +78,7 @@ const schema = [
       <div class="wrap">
         <div class="section-head">
           <h2>{s.relatedCases}</h2>
-          <p>{s.caseNote}</p>
+          <p class="case-note">{s.caseNote}</p>
         </div>
         <div class="cases">
           {related.map((r) => <CaseFigure lang={lang} item={r} showService={false} />)}
@@ -89,7 +91,7 @@ const schema = [
     <section class="section">
       <div class="wrap two">
         <h2>{fr ? 'Témoignage' : 'شهادة'}</h2>
-        <Reviews lang={lang} items={said} summary={false} />
+        <div class="quote-card"><Reviews lang={lang} items={said} summary={false} /></div>
       </div>
     </section>
   )}
@@ -105,6 +107,15 @@ const schema = [
           </details>
         ))}
       </div>
+    </div>
+  </section>
+
+  <section class="section others-section">
+    <div class="wrap">
+      <h2 class="others-title">{fr ? 'Autres soins' : 'علاجات أخرى'}</h2>
+      <ul class="others">
+        {others.map((o) => <li><a href={href(lang, `/soins/${o.slug}`)}>{o[lang].name}</a></li>)}
+      </ul>
     </div>
   </section>
 
@@ -147,6 +158,36 @@ const schema = [
   }
   details[open] summary::after { transform: rotate(-135deg); margin-top: -0.1rem; }
   details p { padding-bottom: 1.25rem; color: var(--ink-soft); max-width: 40em; }
+
+  .others-section { padding-block: var(--space-4); border-top: 1px solid var(--line); }
+  .others-title { font-size: var(--step-1); letter-spacing: 0; margin-bottom: var(--space-2); }
+  .others { list-style: none; margin: 0; padding: 0; display: flex; flex-wrap: wrap; gap: 0.5rem; }
+  .others a {
+    display: inline-flex; align-items: center; min-height: 2.75rem; padding: 0.5rem 1rem;
+    border: 1.5px solid var(--line); border-radius: 999px; color: var(--ink); text-decoration: none; white-space: nowrap;
+    transition: transform 100ms var(--ease-out), border-color 140ms ease;
+    -webkit-tap-highlight-color: transparent;
+  }
+  .others a:hover { border-color: var(--navy); color: var(--navy); }
+  .others a:active { transform: scale(0.97); }
+
+  /* Téléphone : sections plus serrées, témoignage en carte, autres soins en rangée qu'on fait défiler */
+  @media (max-width: 40rem) {
+    .section { padding-block: 2.5rem; }
+    .two { gap: var(--space-2); }
+    .for { gap: 0.75rem; }
+    .case-note { font-size: var(--step--1); }
+    .quote-card { padding: var(--space-2); border: 1px solid var(--line); border-radius: var(--radius-m); background: var(--white); }
+    .quote-card :global(.quotes li) { border-top: 0; padding-top: 0; }
+    .others-section { padding-block: 2rem; }
+    .others {
+      flex-wrap: nowrap; overflow-x: auto; scroll-snap-type: x proximity; scrollbar-width: none;
+      margin-inline: calc(var(--gutter) * -1); padding-inline: var(--gutter); scroll-padding-inline: var(--gutter);
+      overscroll-behavior-x: contain;
+    }
+    .others::-webkit-scrollbar { display: none; }
+    .others li { scroll-snap-align: start; flex: none; }
+  }
   .cta { display: grid; gap: var(--space-3); justify-items: start; }
   .cta h2 { max-width: 22em; }
   .cta-text { color: var(--ink-soft); max-width: 36em; margin-top: calc(var(--space-2) * -1); }

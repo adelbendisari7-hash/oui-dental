@@ -16,7 +16,12 @@ const waText = lang === 'fr' ? 'Bonjour, je souhaite prendre rendez-vous chez Ou
 </nav>
 {/* Si la page a déjà son bouton principal à l'écran, la barre attend qu'on l'ait dépassé (posé avant le premier affichage) */}
 <script is:inline>
-  if (document.querySelector('[data-hero-cta], [data-own-actions]')) document.querySelector('.action-bar').setAttribute('data-hidden', '');
+  (function () {
+    var bar = document.querySelector('.action-bar');
+    if (document.querySelector('[data-hero-cta], [data-own-actions]')) bar.setAttribute('data-hidden', '');
+    var cta = document.querySelector('a[data-hero-cta][href*="/rendez-vous"]');
+    if (cta) bar.querySelector('a.primary').setAttribute('href', cta.getAttribute('href'));
+  })();
 </script>
 
 <style>

@@ -204,9 +204,10 @@ const c = fr
     .people { gap: 0; }
     .people li { padding-block: 0.75rem; }
     /* Première visite : les quatre étapes en titres, le détail est sur sa page */
-    .visit :global(.steps) { grid-template-columns: 1fr 1fr; gap: var(--space-2); }
+    .visit :global(.steps) { grid-template-columns: 1fr 1fr; gap: var(--space-2) var(--space-1); }
+    .visit :global(.steps li) { padding-bottom: 0; }
+    .visit :global(.steps li::after) { display: none; }
     .visit :global(.steps p) { display: none; }
-    .visit :global(.steps li::before) { font-size: var(--step-1); }
   }
   @media (max-width: 52rem) {
     .cases { grid-template-columns: 1fr; }
