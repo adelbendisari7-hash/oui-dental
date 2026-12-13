@@ -16,7 +16,7 @@ const waText = lang === 'fr' ? 'Bonjour, je souhaite prendre rendez-vous chez Ou
 </nav>
 {/* Si la page a déjà son bouton principal à l'écran, la barre attend qu'on l'ait dépassé (posé avant le premier affichage) */}
 <script is:inline>
-  if (document.querySelector('[data-hero-cta]')) document.querySelector('.action-bar').setAttribute('data-hidden', '');
+  if (document.querySelector('[data-hero-cta], [data-own-actions]')) document.querySelector('.action-bar').setAttribute('data-hidden', '');
 </script>
 
 <style>
@@ -57,7 +57,7 @@ const waText = lang === 'fr' ? 'Bonjour, je souhaite prendre rendez-vous chez Ou
 <script>
   const bar = document.querySelector<HTMLElement>('.action-bar');
   const cta = document.querySelector('[data-hero-cta]');
-  if (bar && cta) {
+  if (bar && cta && !document.querySelector('[data-own-actions]')) {
     // Visible seulement quand le bouton principal de la page est sorti de l'écran
     new IntersectionObserver(([entry]) => bar.toggleAttribute('data-hidden', entry.isIntersecting), {
       rootMargin: '0px 0px -10% 0px',

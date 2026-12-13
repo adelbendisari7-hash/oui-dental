@@ -21,7 +21,10 @@ const description = fr
 <Base lang={lang} path="/rendez-vous" title={title} description={description}>
   <PageHead lang={lang} title={title} lede={lede} />
   <div class="wrap layout">
-    <BookingForm lang={lang} />
+    <div>
+      <BookingForm lang={lang} />
+      <p class="phone-only call-line">{fr ? 'Vous préférez appeler ?' : 'تفضلون الاتصال؟'} <a href={`tel:${clinic.phone.tel}`} dir="ltr">{clinic.phone.display}</a></p>
+    </div>
     <aside class="aside hide-phone">
       <h2>{fr ? 'Vous préférez appeler ?' : 'تفضلون الاتصال؟'}</h2>
       <a class="phone" href={`tel:${clinic.phone.tel}`}><Icon name="phone" /><span dir="ltr">{clinic.phone.display}</span></a>
@@ -43,5 +46,6 @@ const description = fr
   .aside p { color: var(--ink-soft); font-size: var(--step--1); }
   .urgent { margin-top: var(--space-1); padding-top: var(--space-2); border-top: 1px solid var(--line); }
   .urgent strong { font-weight: 500; }
+  .call-line { margin-top: var(--space-3); font-size: var(--step--1); color: var(--ink-soft); }
   @media (max-width: 60rem) { .layout { grid-template-columns: 1fr; } .aside { position: static; } }
 </style>
