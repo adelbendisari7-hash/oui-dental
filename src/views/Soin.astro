@@ -44,11 +44,11 @@ const schema = [
   <PageHead lang={lang} title={c.title} lede={c.intro} crumbs={[{ label: s.nav.soins, path: '/soins' }]}>
     <div class="actions">
       {service.urgent ? (
-        <a class="btn" href={`tel:${clinic.phone.tel}`}><Icon name="phone" /><span>{s.call} <span dir="ltr">{clinic.phone.display}</span></span></a>
+        <a class="btn" href={`tel:${clinic.phone.tel}`} data-hero-cta><Icon name="phone" /><span>{s.call} <span dir="ltr">{clinic.phone.display}</span></span></a>
       ) : (
-        <a class="btn" href={`${href(lang, '/rendez-vous')}?soin=${service.slug}`}><Icon name="calendar" />{s.book}</a>
+        <a class="btn" href={`${href(lang, '/rendez-vous')}?soin=${service.slug}`} data-hero-cta><Icon name="calendar" />{s.book}</a>
       )}
-      <a class="btn btn--quiet" href={whatsappLink(waText)} rel="noopener" target="_blank"><Icon name="whatsapp" />{s.whatsapp}</a>
+      <a class="btn btn--quiet hide-phone" href={whatsappLink(waText)} rel="noopener" target="_blank"><Icon name="whatsapp" />{s.whatsapp}</a>
     </div>
     {docs.length > 0 && (
       <p class="docs">{docs.length > 1 ? s.practitioners : s.practitioner} : {docs.map((d, i) => <>{i > 0 && (fr ? ', ' : '، ')}<a href={`${href(lang, '/equipe')}#${d!.id}`}>{d!.name}</a></>)}</p>
@@ -108,7 +108,7 @@ const schema = [
     </div>
   </section>
 
-  <section class="section section--mint">
+  <section class="section section--mint hide-phone">
     <div class="wrap cta">
       <h2>{service.urgent ? s.emergency.title : (fr ? 'Parlons de votre cas' : 'لنتحدث عن حالتكم')}</h2>
       {!service.urgent && <p class="cta-text">{fr ? 'Le premier rendez-vous sert à examiner, expliquer les options et leur coût. Vous décidez ensuite.' : 'يُخصص الموعد الأول للفحص وشرح الخيارات وتكلفتها، ثم تقررون.'}</p>}
@@ -151,4 +151,8 @@ const schema = [
   .cta h2 { max-width: 22em; }
   .cta-text { color: var(--ink-soft); max-width: 36em; margin-top: calc(var(--space-2) * -1); }
   @media (max-width: 52rem) { .two { grid-template-columns: 1fr; gap: var(--space-3); } }
+  @media (max-width: 40rem) {
+    .actions .btn { width: 100%; }
+    .for { gap: 0.75rem; }
+  }
 </style>

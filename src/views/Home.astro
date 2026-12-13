@@ -26,7 +26,8 @@ const c = fr
       title: 'Oui Dental, centre dentaire spécialisé à Oran',
       description: 'Implants, orthodontie, soins des gencives et esthétique du sourire à Oran, Résidence Hasnaoui. Dr Fadia Senoussaoui et son équipe. Rendez-vous par WhatsApp ou au 0558 11 87 58.',
       h1: 'Centre dentaire spécialisé à Oran',
-      lede: 'Implants, orthodontie, soins des gencives et esthétique du sourire, à la Résidence Hasnaoui. Le Dr Fadia Senoussaoui et ses confrères vous reçoivent sur rendez-vous.',
+      ledeA: 'Implants, orthodontie, soins des gencives et esthétique du sourire, à la Résidence Hasnaoui.',
+      ledeB: 'Le Dr Fadia Senoussaoui et ses confrères vous reçoivent sur rendez-vous.',
       servicesTitle: 'Ce que nous soignons',
       servicesText: 'Chaque soin est suivi par le praticien qui s’y consacre au cabinet.',
       casesTitle: 'Des cas traités au cabinet',
@@ -46,7 +47,8 @@ const c = fr
       title: 'Oui Dental، مركز متخصص في طب الأسنان بوهران',
       description: 'زراعة الأسنان، التقويم، علاج اللثة وتجميل الابتسامة في وهران، إقامة حسناوي. الدكتورة فادية سنوساوي وفريقها. احجزوا عبر واتساب أو على الرقم 0558 11 87 58.',
       h1: 'مركز متخصص في طب الأسنان بوهران',
-      lede: 'زراعة الأسنان، التقويم، علاج اللثة وتجميل الابتسامة، في إقامة حسناوي. تستقبلكم الدكتورة فادية سنوساوي وزملاؤها بموعد مسبق.',
+      ledeA: 'زراعة الأسنان، التقويم، علاج اللثة وتجميل الابتسامة، في إقامة حسناوي.',
+      ledeB: 'تستقبلكم الدكتورة فادية سنوساوي وزملاؤها بموعد مسبق.',
       servicesTitle: 'ما نعالجه',
       servicesText: 'يتابع كل علاج الطبيبُ المتخصص فيه داخل العيادة.',
       casesTitle: 'حالات عولجت في العيادة',
@@ -67,13 +69,13 @@ const c = fr
   <section class="hero wrap">
     <div class="hero-text">
       <h1>{c.h1}</h1>
-      <p class="lede">{c.lede}</p>
+      <p class="lede">{c.ledeA}<span class="hide-phone"> {c.ledeB}</span></p>
       <div class="hero-actions">
-        <a class="btn" href={href(lang, '/rendez-vous')}><Icon name="calendar" />{s.book}</a>
-        <a class="btn btn--quiet" href={`tel:${clinic.phone.tel}`}><Icon name="phone" /><span>{s.call} <span dir="ltr">{clinic.phone.display}</span></span></a>
+        <a class="btn" href={href(lang, '/rendez-vous')} data-hero-cta><Icon name="calendar" />{s.book}</a>
+        <a class="btn btn--quiet hide-phone" href={`tel:${clinic.phone.tel}`}><Icon name="phone" /><span>{s.call} <span dir="ltr">{clinic.phone.display}</span></span></a>
       </div>
       <p class="rating"><a href="#avis">{c.ratingLine}</a></p>
-      <p class="urgent">
+      <p class="urgent hide-phone">
         <strong>{s.emergency.title}</strong> {s.emergency.text}{' '}
         <a href={href(lang, '/soins/urgences')}>{fr ? 'Que faire en attendant' : 'ماذا تفعلون في الانتظار'}</a>
       </p>
@@ -101,9 +103,9 @@ const c = fr
         <p>{s.caseNote}</p>
       </div>
       <div class="cases">
-        <div class="case-tall"><CaseFigure lang={lang} item={byId('sourire-gingival')} sizes="(max-width: 52rem) 100vw, 26rem" /></div>
+        <div class="case-tall hide-phone"><CaseFigure lang={lang} item={byId('sourire-gingival')} sizes="(max-width: 52rem) 100vw, 26rem" /></div>
         <CaseFigure lang={lang} item={byId('greffe-gencive')} sizes="(max-width: 52rem) 100vw, 40rem" />
-        <CaseFigure lang={lang} item={byId('composite-molaire')} sizes="(max-width: 52rem) 100vw, 40rem" />
+        <div class="hide-phone"><CaseFigure lang={lang} item={byId('composite-molaire')} sizes="(max-width: 52rem) 100vw, 40rem" /></div>
       </div>
       <p class="more"><a class="btn btn--quiet" href={href(lang, '/sourires')}>{s.seeAllCases}</a></p>
     </div>
@@ -127,7 +129,7 @@ const c = fr
           <li>
             <h3>{m.name}</h3>
             <p class="role">{m.role[lang]}</p>
-            <p>{m.focus[lang]}</p>
+            <p class="hide-phone">{m.focus[lang]}</p>
           </li>
         ))}
       </ul>
@@ -149,7 +151,7 @@ const c = fr
   <section class="section">
     <div class="wrap">
       <div class="section-head"><h2>{c.visitTitle}</h2></div>
-      <Steps steps={firstVisit[lang].steps} />
+      <div class="visit"><Steps steps={firstVisit[lang].steps} /></div>
       <p class="more"><a href={href(lang, '/premiere-visite')}>{c.visitLink}</a></p>
     </div>
   </section>
@@ -191,6 +193,19 @@ const c = fr
 
   @media (max-width: 60rem) {
     .hero { grid-template-columns: 1fr; }
+  }
+  @media (max-width: 40rem) {
+    .hero { padding-top: var(--space-3); gap: var(--space-3); }
+    .hero-text { gap: var(--space-2); }
+    .hero-actions .btn { width: 100%; }
+    .rating { margin-top: 0; text-align: center; }
+    /* Équipe : nom et rôle seulement */
+    .people { gap: 0; }
+    .people li { padding-block: 0.75rem; }
+    /* Première visite : les quatre étapes en titres, le détail est sur sa page */
+    .visit :global(.steps) { grid-template-columns: 1fr 1fr; gap: var(--space-2); }
+    .visit :global(.steps p) { display: none; }
+    .visit :global(.steps li::before) { font-size: var(--step-1); }
   }
   @media (max-width: 52rem) {
     .cases { grid-template-columns: 1fr; }

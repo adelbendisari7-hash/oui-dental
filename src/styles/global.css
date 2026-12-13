@@ -161,3 +161,21 @@ a:hover { text-decoration-thickness: 2px; }
     scroll-behavior: auto !important;
   }
 }
+
+/* ------------------------------------------------------------------
+   Téléphone : moins de choses à l'écran. La barre d'actions du bas
+   porte déjà Appeler, WhatsApp et Rendez-vous : on ne les répète pas.
+------------------------------------------------------------------- */
+@media (max-width: 40rem) {
+  :root {
+    --space-4: 2rem;
+    --space-5: 3.5rem;
+    --step-3: 1.75rem;
+  }
+  .hide-phone { display: none !important; }
+  .lede { font-size: 1.125rem; }
+  .section-head { margin-bottom: var(--space-3); }
+}
+@media (min-width: 40.01rem) {
+  .phone-only { display: none !important; }
+}

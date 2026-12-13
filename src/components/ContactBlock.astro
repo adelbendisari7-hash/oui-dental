@@ -26,6 +26,8 @@ const fmt = (t: string) => (lang === 'fr' ? `${Number(t.slice(0, 2))} h${t.slice
       <dt>{s.hours}</dt>
       <dd>
         <p class="now" data-now data-open={s.openNow} data-closed={s.closedNow} hidden></p>
+        <details class="hours-details" open data-hours-details>
+          <summary>{s.hoursShort}<span class="more">{lang === 'fr' ? 'Détail' : 'التفاصيل'}</span></summary>
         <table class="hours" data-hours>
           <tbody>
             {clinic.hours.map((h) => (
@@ -36,13 +38,18 @@ const fmt = (t: string) => (lang === 'fr' ? `${Number(t.slice(0, 2))} h${t.slice
             ))}
           </tbody>
         </table>
+        </details>
+        {/* Sur téléphone, le tableau est replié derrière la ligne de résumé (exécuté tout de suite, sans clignotement) */}
+        <script is:inline>
+          if (matchMedia('(max-width: 40rem)').matches) document.querySelectorAll('[data-hours-details]').forEach((d) => d.removeAttribute('open'));
+        </script>
       </dd>
     </div>
     <div>
       <dt>{s.email}</dt>
       <dd><a href={`mailto:${clinic.email}`}>{clinic.email}</a></dd>
     </div>
-    <div class="actions">
+    <div class="actions hide-phone">
       <a class="btn" href={href(lang, '/rendez-vous')}><Icon name="calendar" />{s.book}</a>
       <a class="btn btn--quiet" href={whatsappLink(waText)} rel="noopener" target="_blank"><Icon name="whatsapp" />{s.whatsapp}</a>
     </div>
@@ -71,10 +78,25 @@ const fmt = (t: string) => (lang === 'fr' ? `${Number(t.slice(0, 2))} h${t.slice
   .hours tr.today th, .hours tr.today td { color: var(--ink); font-weight: 500; }
   .now { display: inline-flex; align-items: center; gap: 0.5rem; font-size: var(--step--1); color: var(--ink-soft); margin-bottom: 0.25rem; }
   .now::before { content: ''; width: 0.5rem; height: 0.5rem; border-radius: 50%; background: var(--silver); }
+  .now[hidden] { display: none; }
   .now.is-open { color: var(--ink); }
   .now.is-open::before { background: #2e8b57; }
   .map { min-height: 22rem; border-radius: var(--radius-l); overflow: hidden; background: var(--mist); }
   .map iframe { width: 100%; height: 100%; min-height: 22rem; border: 0; display: block; }
+  .hours-details summary { display: none; }
+  @media (max-width: 40rem) {
+    .contact { gap: var(--space-3); }
+    .facts { gap: var(--space-2); }
+    .hours-details summary {
+      display: flex; justify-content: space-between; gap: 1rem; align-items: baseline;
+      list-style: none; cursor: pointer; padding: 0.25rem 0;
+    }
+    .hours-details summary::-webkit-details-marker { display: none; }
+    .more { flex: none; color: var(--navy); font-size: var(--step--1); text-decoration: underline; text-underline-offset: 0.18em; }
+    .hours-details[open] .more { visibility: hidden; }
+    .hours { margin-top: 0.5rem; max-width: none; }
+    .map, .map iframe { min-height: 14rem; height: 14rem; }
+  }
   @media (max-width: 52rem) { .contact { grid-template-columns: 1fr; } }
 </style>
 
@@ -90,7 +112,7 @@ const fmt = (t: string) => (lang === 'fr' ? `${Number(t.slice(0, 2))} h${t.slice
     row.classList.add('today');
     const open = row.dataset.open, close = row.dataset.close;
     const isOpen = !!open && !!close && now >= open && now < close;
-    const badge = table.parentElement?.querySelector<HTMLElement>('[data-now]');
+    const badge = table.closest('dd')?.querySelector<HTMLElement>('[data-now]');
     if (badge) {
       badge.textContent = isOpen ? badge.dataset.open! : badge.dataset.closed!;
       badge.classList.toggle('is-open', isOpen);

@@ -22,7 +22,7 @@ const description = fr
   <PageHead lang={lang} title={title} lede={lede} />
   <div class="wrap layout">
     <BookingForm lang={lang} />
-    <aside class="aside">
+    <aside class="aside hide-phone">
       <h2>{fr ? 'Vous préférez appeler ?' : 'تفضلون الاتصال؟'}</h2>
       <a class="phone" href={`tel:${clinic.phone.tel}`}><Icon name="phone" /><span dir="ltr">{clinic.phone.display}</span></a>
       <p>{s.hoursShort}</p>
