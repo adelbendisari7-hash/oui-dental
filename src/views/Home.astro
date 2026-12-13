@@ -153,6 +153,7 @@ const c = fr
       <div class="section-head"><h2>{c.visitTitle}</h2></div>
       <div class="visit"><Steps steps={firstVisit[lang].steps} /></div>
       <p class="more"><a href={href(lang, '/premiere-visite')}>{c.visitLink}</a></p>
+      <p class="abroad">{fr ? 'Vous vivez à l’étranger ? ' : 'تقيمون في الخارج؟ '}<a href={href(lang, '/diaspora')}>{fr ? 'Organisez vos soins pendant vos vacances' : 'نظّموا علاجكم خلال العطلة'}</a></p>
     </div>
   </section>
 
@@ -175,6 +176,7 @@ const c = fr
   .urgent strong { color: var(--ink); font-weight: 500; }
   .rating { font-size: var(--step--1); margin-top: calc(var(--space-1) * -1); }
   .rating a { color: var(--ink); }
+  .abroad { margin-top: var(--space-2); }
   .hint { margin-top: 0.5rem; font-size: var(--step--1); color: var(--ink-soft); }
 
   .cases { display: grid; grid-template-columns: minmax(0, 0.8fr) minmax(0, 1.2fr); gap: var(--space-4) clamp(1.5rem, 4vw, 4rem); align-items: start; }

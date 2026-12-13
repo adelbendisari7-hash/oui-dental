@@ -1,5 +1,6 @@
 ---
 import '../styles/global.css';
+import Analytics from '@vercel/analytics/astro';
 import Header from '../components/Header.astro';
 import Footer from '../components/Footer.astro';
 import ActionBar from '../components/ActionBar.astro';
@@ -75,7 +76,11 @@ const indexing = process.env.INDEXING === 'on';
     <meta property="og:title" content={fullTitle} />
     <meta property="og:description" content={description} />
     <meta property="og:url" content={canonical} />
-    <meta property="og:image" content={new URL('/icon-512.png', site).href} />
+    <meta property="og:image" content={new URL(`/og/oui-dental-${lang}.jpg`, site).href} />
+    <meta property="og:image:width" content="1200" />
+    <meta property="og:image:height" content="630" />
+    <meta property="og:image:alt" content={lang === 'fr' ? 'L’accueil du cabinet Oui Dental à Oran' : 'استقبال عيادة Oui Dental بوهران'} />
+    <meta name="twitter:card" content="summary_large_image" />
     <meta property="og:locale" content={lang === 'fr' ? 'fr_DZ' : 'ar_DZ'} />
     {jsonld.map((j) => <script type="application/ld+json" set:html={JSON.stringify(j)} />)}
   </head>
@@ -87,5 +92,16 @@ const indexing = process.env.INDEXING === 'on';
     </main>
     <Footer lang={lang} path={path} />
     <ActionBar lang={lang} />
+    <Analytics />
+    <script>
+      // Clics Appeler / WhatsApp / Rendez-vous. Vercel ne les affiche qu'avec l'abonnement Pro.
+      import { track } from '@vercel/analytics';
+      document.addEventListener('click', (e) => {
+        const a = (e.target as Element).closest?.('a');
+        const h = a?.getAttribute('href') ?? '';
+        const name = h.startsWith('tel:') ? 'Appel' : h.includes('wa.me') ? 'WhatsApp' : h.includes('/rendez-vous') ? 'Rendez-vous' : '';
+        if (name) track(name, { page: location.pathname });
+      });
+    </script>
   </body>
 </html>

@@ -39,6 +39,14 @@ Ces points sont marqués `TODO` dans le code.
 7. **Pages soins** : relecture par le praticien concerné, et de la version arabe par un arabophone.
 8. **Domaine** définitif : à renseigner dans la variable `SITE_URL` sur Vercel (sinon l'adresse `oui-dental-eta.vercel.app`). Le site reste non indexé tant que `INDEXING=on` n'est pas défini.
 
+## Ajouts : diaspora, partage, référencement, statistiques
+
+- Page `/diaspora` (et `/ar/diaspora`) : **la clinique confirme** qu'elle répond aux demandes avec photos envoyées sur WhatsApp.
+- Images de partage WhatsApp/Facebook : `public/og/`.
+- `/sitemap.xml` et `/robots.txt` sont générés au build (ajouter toute nouvelle page dans `src/pages/sitemap.xml.ts`).
+- Statistiques : Vercel Web Analytics (sans cookies). Les visites sont comptées ; les clics Appeler / WhatsApp / Rendez-vous ne sont visibles qu'avec l'abonnement Pro.
+- **Hébergement** : l'abonnement Vercel gratuit est réservé à un usage non commercial. Pour le site de la clinique, passer en Pro ou changer d'hébergeur avant l'ouverture au public.
+
 ## Choix techniques
 
 - **Aucune donnée patient n'est stockée** : le formulaire de rendez-vous ouvre WhatsApp avec un message pré-rempli (loi 18-07 sur les données personnelles).

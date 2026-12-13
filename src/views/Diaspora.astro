@@ -1,0 +1,107 @@
+---
+/** Patients venant de l'étranger. TODO: la clinique confirme qu'elle répond aux demandes avec photos sur WhatsApp. */
+import Base from '../layouts/Base.astro';
+import PageHead from '../components/PageHead.astro';
+import Steps from '../components/Steps.astro';
+import Icon from '../components/Icon.astro';
+import Reviews from '../components/Reviews.astro';
+import { t, href, type Lang } from '../i18n/ui';
+import { whatsappLink } from '../config';
+import { reviews } from '../data/reviews';
+
+interface Props { lang: Lang }
+const { lang } = Astro.props;
+const s = t(lang);
+
+const c = lang === 'fr'
+  ? {
+      title: 'Se soigner à Oran pendant vos vacances',
+      crumb: 'Patients de l’étranger',
+      lede: 'Vous vivez hors d’Algérie et venez à Oran pour quelques semaines ? Écrivez-nous avant votre départ pour organiser vos rendez-vous pendant le séjour.',
+      cta: 'Préparer ma visite sur WhatsApp',
+      wa: 'Bonjour Oui Dental, je vis à l’étranger et je prépare un séjour à Oran.\nMes dates : \nMon besoin : ',
+      how: 'Comment s’organiser',
+      steps: [
+        { title: 'Écrivez-nous avant de partir', text: 'Indiquez vos dates de séjour et ce qui vous gêne. Vous pouvez joindre des photos ou une radiographie récente.' },
+        { title: 'Premier rendez-vous dès votre arrivée', text: 'Examen au cabinet. Le praticien vous explique ce qui est faisable pendant votre séjour, et ce qui demandera un retour.' },
+        { title: 'Soins pendant le séjour', text: 'Les rendez-vous sont planifiés selon votre date de départ.' },
+        { title: 'Suivi à distance', text: 'De retour chez vous, vous nous écrivez sur WhatsApp en cas de question.' },
+      ],
+      timeTitle: 'Combien de séjours prévoir',
+      time: [
+        'Caries, détartrage, composites : souvent réalisables en un séjour.',
+        'Couronnes et prothèses : plusieurs rendez-vous, le temps de fabriquer la pièce.',
+        'Implants : en général deux séjours espacés de quelques mois, le temps que l’os se soude.',
+        'Orthodontie : un suivi régulier sur place est nécessaire, à discuter avant de commencer.',
+      ],
+      note: 'Les photos aident à préparer la visite, mais le devis n’est établi qu’après examen au cabinet. Apportez vos radiographies et vos ordonnances.',
+      said: 'Ils étaient de passage',
+    }
+  : {
+      title: 'العلاج في وهران خلال عطلتكم',
+      crumb: 'المرضى القادمون من الخارج',
+      lede: 'تقيمون خارج الجزائر وتزورون وهران لبضعة أسابيع؟ راسلونا قبل السفر لتنظيم مواعيدكم خلال إقامتكم.',
+      cta: 'تحضير زيارتي عبر واتساب',
+      wa: 'السلام عليكم Oui Dental، أقيم في الخارج وأحضّر لزيارة وهران.\nتواريخ إقامتي: \nما أحتاجه: ',
+      how: 'كيف تنظمون زيارتكم',
+      steps: [
+        { title: 'راسلونا قبل السفر', text: 'أذكروا تواريخ إقامتكم وما يزعجكم. يمكنكم إرفاق صور أو أشعة حديثة.' },
+        { title: 'موعد أول عند وصولكم', text: 'فحص في العيادة. يشرح لكم الطبيب ما يمكن إنجازه خلال إقامتكم وما يتطلب العودة.' },
+        { title: 'العلاج خلال الإقامة', text: 'تُبرمج المواعيد حسب تاريخ مغادرتكم.' },
+        { title: 'المتابعة عن بعد', text: 'بعد عودتكم، راسلونا عبر واتساب عند وجود أي سؤال.' },
+      ],
+      timeTitle: 'كم زيارة يجب توقعها',
+      time: [
+        'التسوس وإزالة الجير والكومبوزيت: يمكن إنجازها غالبًا خلال إقامة واحدة.',
+        'التيجان والتركيبات: عدة مواعيد، ريثما تُصنع القطعة.',
+        'الزرعات: عادة إقامتان تفصل بينهما بضعة أشهر ليلتحم العظم.',
+        'التقويم: يتطلب متابعة منتظمة في العيادة، ويجب مناقشة ذلك قبل البدء.',
+      ],
+      note: 'تساعد الصور على تحضير الزيارة، لكن تقدير التكلفة لا يُحدَّد إلا بعد الفحص في العيادة. أحضروا صور الأشعة والوصفات.',
+      said: 'مرضى كانوا في زيارة',
+    };
+const travellers = reviews.filter((r) => ['Sousou B.', 'Fat B.'].includes(r.author));
+---
+<Base lang={lang} path="/diaspora" title={c.title} description={c.lede}>
+  <PageHead lang={lang} title={c.title} lede={c.lede} crumbs={[{ label: c.crumb, path: '/diaspora' }]}>
+    <div class="actions">
+      <a class="btn" href={whatsappLink(c.wa)} rel="noopener" target="_blank" data-hero-cta><Icon name="whatsapp" />{c.cta}</a>
+      <a class="btn btn--quiet hide-phone" href={href(lang, '/rendez-vous')}><Icon name="calendar" />{s.book}</a>
+    </div>
+  </PageHead>
+
+  <section class="section section--mist">
+    <div class="wrap">
+      <div class="section-head"><h2>{c.how}</h2></div>
+      <Steps steps={c.steps} />
+    </div>
+  </section>
+
+  <section class="section">
+    <div class="wrap two">
+      <h2>{c.timeTitle}</h2>
+      <div>
+        <ul>{c.time.map((x) => <li>{x}</li>)}</ul>
+        <p class="note">{c.note}</p>
+      </div>
+    </div>
+  </section>
+
+  <section class="section section--mist">
+    <div class="wrap">
+      <div class="section-head"><h2>{c.said}</h2></div>
+      <Reviews lang={lang} items={travellers} summary={false} />
+    </div>
+  </section>
+</Base>
+
+<style>
+  .actions { display: flex; flex-wrap: wrap; gap: 0.75rem; margin-top: var(--space-1); }
+  .two { display: grid; grid-template-columns: 1fr 2fr; gap: var(--space-4); align-items: start; }
+  ul { margin: 0; padding: 0; list-style: none; display: grid; gap: 1rem; }
+  li { position: relative; padding-inline-start: 1.5rem; }
+  li::before { content: ''; position: absolute; inset-inline-start: 0; top: 0.65em; width: 0.5rem; height: 0.5rem; border-radius: 50%; background: var(--smile); }
+  .note { margin-top: var(--space-3); color: var(--ink-soft); font-size: var(--step--1); max-width: 40em; }
+  @media (max-width: 52rem) { .two { grid-template-columns: 1fr; gap: var(--space-2); } }
+  @media (max-width: 40rem) { .actions .btn { width: 100%; } }
+</style>

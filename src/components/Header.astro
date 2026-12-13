@@ -48,6 +48,7 @@ const isCurrent = (p: string) => path === p || path.startsWith(p + '/');
           <li><a href={href(lang, l.path)} aria-current={isCurrent(l.path) ? 'page' : undefined}>{l.label}<Icon name="chevron" /></a></li>
         ))}
         <li><a href={href(lang, '/premiere-visite')} aria-current={isCurrent('/premiere-visite') ? 'page' : undefined}>{lang === 'fr' ? 'Votre première visite' : 'زيارتكم الأولى'}<Icon name="chevron" /></a></li>
+        <li><a href={href(lang, '/diaspora')} aria-current={isCurrent('/diaspora') ? 'page' : undefined}>{lang === 'fr' ? 'Vous venez de l’étranger' : 'قادمون من الخارج'}<Icon name="chevron" /></a></li>
       </ul>
       <a class="sheet-lang" href={href(other, path)} hreflang={other} lang={other}>{s.otherLang.label}</a>
     </nav>

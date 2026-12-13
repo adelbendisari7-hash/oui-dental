@@ -215,6 +215,7 @@ const L = fr
   const form = document.querySelector<HTMLFormElement>('[data-booking]');
   if (form) {
     const L = JSON.parse(form.dataset.l!);
+    const va = (name: string) => (window as any).va?.('event', { name, data: { page: location.pathname } });
     const wa = form.dataset.wa!;
     const status = form.querySelector<HTMLElement>('[data-status]')!;
     const phoneOk = (v: string) => /^(?:\+?213|0)\s*[5-7](?:[\s.-]*\d){8}$/.test(v.trim());
@@ -305,6 +306,7 @@ const L = fr
       if (note) lines.push(`${L.msgNote} : ${note}`);
       const text = lines.join('\n');
       status.hidden = false;
+      va('Demande envoyée');
       window.open(`https://wa.me/${wa}?text=${encodeURIComponent(text)}`, '_blank', 'noopener');
     });
   }
