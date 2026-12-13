@@ -1,0 +1,88 @@
+---
+/** Écran d'entrée de l'accueil : le logo se construit, puis le visiteur entre. Une fois par visite. */
+import Icon from './Icon.astro';
+import { t, href, type Lang } from '../i18n/ui';
+import logo from '../assets/logo-intro.svg?raw';
+
+interface Props { lang: Lang }
+const { lang } = Astro.props;
+const s = t(lang);
+const fr = lang === 'fr';
+const other: Lang = fr ? 'ar' : 'fr';
+---
+<div class="intro" data-intro-screen role="dialog" aria-modal="true" aria-labelledby="intro-title">
+  <a class="intro-lang" href={href(other, '/')} hreflang={other} lang={other}>{s.otherLang.label}</a>
+  <div class="intro-body">
+    <div class="intro-logo" aria-hidden="true" set:html={logo} />
+    <p class="intro-title" id="intro-title">{fr ? 'Centre dentaire spécialisé à Oran' : 'مركز متخصص في طب الأسنان بوهران'}</p>
+    <div class="intro-actions">
+      <button class="btn" type="button" data-enter>{fr ? 'Entrer' : 'دخول'}</button>
+      <a class="btn btn--quiet" href={href(lang, '/rendez-vous')}><Icon name="calendar" />{s.book}</a>
+    </div>
+  </div>
+</div>
+{/* Décidé avant le premier affichage, pour éviter tout clignotement */}
+<script is:inline>
+  (function () {
+    var seen; try { seen = sessionStorage.getItem('od-intro'); } catch (e) {}
+    if (!seen && !location.hash) document.documentElement.classList.add('intro-on');
+  })();
+</script>
+
+<style>
+  .intro { display: none; }
+  :global(html.intro-on) { overflow: hidden; }
+  :global(html.intro-on) .intro {
+    display: grid; place-items: center; position: fixed; inset: 0; z-index: 100; overflow: auto;
+    padding: 2rem var(--gutter) calc(2rem + env(safe-area-inset-bottom));
+    background: radial-gradient(120% 80% at 50% 0%, var(--white) 45%, var(--mist) 100%);
+    transition: opacity 420ms var(--ease-out), transform 420ms var(--ease-out);
+  }
+  .intro.leave { opacity: 0; transform: scale(1.03); pointer-events: none; }
+  .intro-lang { position: absolute; top: 1.25rem; inset-inline-end: var(--gutter); }
+  .intro-body { display: grid; justify-items: center; gap: var(--space-3); text-align: center; }
+  .intro-logo :global(svg) { width: min(62vw, 17rem); height: auto; max-height: 46vh; overflow: visible; }
+  .intro-title { font-size: var(--step-2); font-weight: 500; line-height: 1.35; max-width: 16em; animation: rise 600ms var(--ease-out) 900ms both; }
+  .intro-actions { display: flex; flex-wrap: wrap; justify-content: center; gap: 0.75rem; animation: rise 600ms var(--ease-out) 1100ms both; }
+  .intro-actions .btn { min-width: 12rem; }
+
+  /* Le logo se monte comme un implant : les spires d'abord, puis la dent, le sourire et le nom */
+  .intro-logo :global(svg > g > g[mask] > path) { animation: rise 520ms var(--ease-out) both; }
+  .intro-logo :global(g[mask] > path:nth-child(1)), .intro-logo :global(g[mask] > path:nth-child(2)) { animation-delay: 480ms; }
+  .intro-logo :global(g[mask] > path:nth-child(8)), .intro-logo :global(g[mask] > path:nth-child(14)) { animation-delay: 0ms; }
+  .intro-logo :global(g[mask] > path:nth-child(7)), .intro-logo :global(g[mask] > path:nth-child(13)) { animation-delay: 70ms; }
+  .intro-logo :global(g[mask] > path:nth-child(6)), .intro-logo :global(g[mask] > path:nth-child(12)) { animation-delay: 140ms; }
+  .intro-logo :global(g[mask] > path:nth-child(5)), .intro-logo :global(g[mask] > path:nth-child(11)) { animation-delay: 210ms; }
+  .intro-logo :global(g[mask] > path:nth-child(4)), .intro-logo :global(g[mask] > path:nth-child(10)) { animation-delay: 280ms; }
+  .intro-logo :global(g[mask] > path:nth-child(3)), .intro-logo :global(g[mask] > path:nth-child(9)) { animation-delay: 350ms; }
+  .intro-logo :global(svg > g > path) { animation: rise 520ms var(--ease-out) 650ms both; }
+  .intro-logo :global(svg > g > g:not([mask])) { animation: appear 500ms ease 800ms both; }
+  @keyframes rise { from { opacity: 0; translate: 0 18px; } to { opacity: 1; translate: 0 0; } }
+  @keyframes appear { from { opacity: 0; } to { opacity: 1; } }
+  @media (prefers-reduced-motion: reduce) {
+    .intro, .intro * { animation: none !important; }
+    .intro.leave { transform: none; }
+  }
+</style>
+
+<script>
+  const intro = document.querySelector<HTMLElement>('[data-intro-screen]')!;
+  const root = document.documentElement;
+  const rest = () => [...document.body.children].filter((el) => el !== intro && el.tagName !== 'SCRIPT') as HTMLElement[];
+  const remember = () => { try { sessionStorage.setItem('od-intro', '1'); } catch {} };
+  const close = () => {
+    if (!root.classList.contains('intro-on') || intro.classList.contains('leave')) return;
+    remember();
+    rest().forEach((el) => (el.inert = false));
+    intro.classList.add('leave');
+    window.setTimeout(() => root.classList.remove('intro-on'), 420);
+  };
+  if (root.classList.contains('intro-on')) {
+    rest().forEach((el) => (el.inert = true)); // le clavier reste sur l'écran d'entrée
+    const enter = intro.querySelector<HTMLButtonElement>('[data-enter]')!;
+    enter.focus({ preventScroll: true });
+    enter.addEventListener('click', close);
+    intro.querySelectorAll('a').forEach((a) => a.addEventListener('click', remember));
+    document.addEventListener('keydown', (e) => e.key === 'Escape' && close());
+  }
+</script>

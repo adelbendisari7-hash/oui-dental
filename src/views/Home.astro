@@ -1,6 +1,7 @@
 ---
 import { Image } from 'astro:assets';
 import Base from '../layouts/Base.astro';
+import Intro from '../components/Intro.astro';
 import Icon from '../components/Icon.astro';
 import CaseFigure from '../components/CaseFigure.astro';
 import ServiceIndex from '../components/ServiceIndex.astro';
@@ -66,6 +67,7 @@ const c = fr
     };
 ---
 <Base lang={lang} path="/" title={c.title} description={c.description}>
+  <Intro slot="intro" lang={lang} />
   <section class="hero wrap">
     <div class="hero-text">
       <h1>{c.h1}</h1>

@@ -85,6 +85,7 @@ const indexing = process.env.INDEXING === 'on';
     {jsonld.map((j) => <script type="application/ld+json" set:html={JSON.stringify(j)} />)}
   </head>
   <body>
+    <slot name="intro" />
     <a class="skip-link" href="#contenu">{s.skip}</a>
     <Header lang={lang} path={path} />
     <main id="contenu">

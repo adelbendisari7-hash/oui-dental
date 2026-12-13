@@ -28,10 +28,10 @@ const L = fr
       submit: 'Confirmer le rendez-vous',
       privacy: 'Votre rendez-vous et vos coordonnées sont enregistrés dans l’agenda Google du cabinet.',
       errReason: 'Choisissez le soin concerné', errName: 'Indiquez votre nom', errPhone: 'Indiquez un numéro algérien, par exemple 0555 12 34 56',
-      sent: 'Votre rendez-vous est enregistré. Envoyez aussi le message WhatsApp pour prévenir la clinique.',
+      sent: 'Votre créneau est enregistré dans l’agenda du cabinet. Envoyez le message WhatsApp pour prévenir la clinique.', doneTitle: 'Rendez-vous réservé', home: 'Retour à l’accueil',
       fallback: 'Une question ? Appelez le',
       msgHello: 'Bonjour Oui Dental, j’ai réservé un rendez-vous sur le site.',
-      msgReason: 'Soin', msgDay: 'Jour souhaité', msgMoment: 'Moment', msgName: 'Nom', msgPhone: 'Téléphone', msgNote: 'Précisions',
+      msgReason: 'Soin', msgDay: 'Jour', msgMoment: 'Moment', msgName: 'Nom', msgPhone: 'Téléphone', msgNote: 'Précisions',
       next: 'Continuer', back: 'Retour', stepOf: 'Étape {i} sur {n}', send: 'Confirmer',
       time: 'Heure', pickDate: 'Choisissez d’abord un jour.', loading: 'Recherche des créneaux libres…', none: 'Aucun créneau libre ce jour. Choisissez un autre jour.', errSlot: 'Choisissez un jour et une heure.', taken: 'Ce créneau vient d’être pris. Choisissez-en un autre.', limit: 'Ce numéro a déjà deux rendez-vous à venir. Appelez la clinique.', failed: 'La réservation n’a pas pu être enregistrée. Réessayez ou appelez la clinique.', sending: 'Enregistrement…', whatsappBtn: 'Envoyer le message WhatsApp', msgTime: 'Heure',
     }
@@ -44,10 +44,10 @@ const L = fr
       submit: 'تأكيد الموعد',
       privacy: 'يُسجَّل موعدكم ومعلوماتكم في أجندة Google الخاصة بالعيادة.',
       errReason: 'اختاروا العلاج المطلوب', errName: 'اكتبوا اسمكم', errPhone: 'اكتبوا رقمًا جزائريًا، مثلًا 0555 12 34 56',
-      sent: 'تم تسجيل موعدكم. أرسلوا أيضًا رسالة واتساب لإعلام العيادة.',
+      sent: 'تم تسجيل موعدكم في أجندة العيادة. أرسلوا رسالة واتساب لإعلام العيادة.', doneTitle: 'تم حجز الموعد', home: 'العودة إلى الرئيسية',
       fallback: 'لديكم سؤال؟ اتصلوا بالرقم',
       msgHello: 'السلام عليكم Oui Dental، حجزت موعدًا عبر الموقع.',
-      msgReason: 'العلاج', msgDay: 'اليوم المفضل', msgMoment: 'الفترة', msgName: 'الاسم', msgPhone: 'الهاتف', msgNote: 'تفاصيل',
+      msgReason: 'العلاج', msgDay: 'اليوم', msgMoment: 'الفترة', msgName: 'الاسم', msgPhone: 'الهاتف', msgNote: 'تفاصيل',
       next: 'متابعة', back: 'رجوع', stepOf: 'الخطوة {i} من {n}', send: 'تأكيد',
       time: 'الساعة', pickDate: 'اختاروا اليوم أولًا.', loading: 'جارٍ البحث عن المواعيد المتاحة…', none: 'لا يوجد موعد متاح في هذا اليوم. اختاروا يومًا آخر.', errSlot: 'اختاروا اليوم والساعة.', taken: 'تم حجز هذا الموعد للتو. اختاروا موعدًا آخر.', limit: 'لهذا الرقم موعدان قادمان بالفعل. اتصلوا بالعيادة.', failed: 'تعذّر تسجيل الموعد. أعيدوا المحاولة أو اتصلوا بالعيادة.', sending: 'جارٍ التسجيل…', whatsappBtn: 'إرسال رسالة واتساب', msgTime: 'الساعة',
     };
@@ -115,11 +115,19 @@ const L = fr
     <input class="visually-hidden" type="text" name="website" tabindex="-1" autocomplete="off" aria-hidden="true" />
     <p class="error" data-fail role="alert" hidden></p>
     <p class="privacy">{L.privacy}</p>
-    <div class="status" role="status" aria-live="polite" hidden data-status>
-      <p>{L.sent}</p>
-      <p><a class="btn" data-wa-link href="#" target="_blank" rel="noopener"><Icon name="whatsapp" />{L.whatsappBtn}</a></p>
-      <p>{L.fallback} <a href={`tel:${clinic.phone.tel}`} dir="ltr">{clinic.phone.display}</a>.</p>
-    </div>
+  </div>
+  <div class="done" data-status hidden>
+    <span class="tick" aria-hidden="true"><svg viewBox="0 0 24 24"><path d="M5 12.5l4.5 4.5L19 7.5" /></svg></span>
+    <h2 tabindex="-1" data-done-title>{L.doneTitle}</h2>
+    <p>{L.sent}</p>
+    <dl class="recap">
+      <div><dt>{L.msgReason}</dt><dd data-r="reason"></dd></div>
+      <div><dt>{L.msgDay}</dt><dd data-r="day"></dd></div>
+      <div><dt>{L.msgTime}</dt><dd data-r="time" dir="ltr"></dd></div>
+    </dl>
+    <a class="btn" data-wa-link href="#" target="_blank" rel="noopener"><Icon name="whatsapp" />{L.whatsappBtn}</a>
+    <a class="btn btn--quiet" href={lang === 'fr' ? '/' : '/ar/'}>{L.home}</a>
+    <p class="help">{L.fallback} <a href={`tel:${clinic.phone.tel}`} dir="ltr">{clinic.phone.display}</a></p>
   </div>
 </form>
 
@@ -197,6 +205,23 @@ const L = fr
   .slots :global(input:checked + span) { background: var(--navy); border-color: var(--navy); color: var(--white); }
   .slots :global(input:focus-visible + span) { outline: 3px solid var(--navy); outline-offset: 2px; }
   .status .btn { justify-self: start; }
+
+  /* Écran de réussite : il remplace le formulaire */
+  .booking.is-done > :not(.done) { display: none; }
+  .done[hidden] { display: none; }
+  .done { display: grid; justify-items: center; gap: var(--space-2); text-align: center; max-width: 26rem; width: 100%; margin-inline: auto; animation: done-in 420ms var(--ease-out); }
+  .tick { display: grid; place-items: center; width: 5rem; height: 5rem; border-radius: 50%; background: var(--mint); }
+  .tick svg { width: 2.5rem; height: 2.5rem; fill: none; stroke: var(--navy); stroke-width: 2.5; stroke-linecap: round; stroke-linejoin: round; stroke-dasharray: 24; animation: draw 500ms var(--ease-out) 200ms both; }
+  .done h2:focus { outline: none; }
+  .recap { width: 100%; margin: 0; padding: 0 var(--space-2); background: var(--mist); border-radius: var(--radius-m); }
+  .recap div { display: flex; justify-content: space-between; gap: 1rem; padding: 0.75rem 0; }
+  .recap div + div { border-top: 1px solid var(--line); }
+  .recap dt { color: var(--ink-soft); }
+  .recap dd { margin: 0; font-weight: 500; }
+  .done .btn { width: 100%; }
+  @keyframes done-in { from { opacity: 0; translate: 0 12px; } }
+  @keyframes draw { from { stroke-dashoffset: 24; } }
+  @media (prefers-reduced-motion: reduce) { .done, .tick svg { animation: none; } }
 
   .segmented { display: flex; padding: 0.25rem; gap: 0.25rem; background: var(--mist); border-radius: calc(var(--radius-s) + 0.25rem); }
   .segmented label { flex: 1; position: relative; }
@@ -366,11 +391,14 @@ const L = fr
       if (note) lines.push(`${L.msgNote} : ${note}`);
       const url = `https://wa.me/${wa}?text=${encodeURIComponent(lines.join('\n'))}`;
       form.querySelector<HTMLAnchorElement>('[data-wa-link]')!.href = url;
+      const recap: Record<string, string> = { reason: body.reason!, day: date, time: body.time };
+      for (const k in recap) form.querySelector<HTMLElement>(`[data-r="${k}"]`)!.textContent = recap[k];
+      form.classList.add('is-done');
       status.hidden = false;
-      status.scrollIntoView({ block: 'center', behavior: reduce.matches ? 'auto' : 'smooth' });
+      form.querySelector<HTMLElement>('[data-done-title]')!.focus({ preventScroll: true });
+      window.scrollTo({ top: 0, behavior: reduce.matches ? 'auto' : 'smooth' });
       va('Demande envoyée');
       if (win) { win.opener = null; win.location.href = url; }
-      load(); // le créneau pris disparaît de la liste
     });
   }
 </script>
