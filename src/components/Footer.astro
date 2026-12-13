@@ -15,7 +15,7 @@ const year = new Date().getFullYear();
       <img src="/logo/oui-dental-lockup-white.svg" alt="Oui Dental" width="182" height="60" loading="lazy" />
       <p>{s.footerNote}</p>
       <address>
-        {clinic.address[lang].map((l) => <span dir="auto">{l}</span>)}
+        {clinic.address[lang].map((l) => <span><bdi>{l}</bdi></span>)}
       </address>
     </div>
 

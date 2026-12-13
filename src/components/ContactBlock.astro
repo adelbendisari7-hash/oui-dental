@@ -7,13 +7,14 @@ interface Props { lang: Lang; withMap?: boolean }
 const { lang, withMap = true } = Astro.props;
 const s = t(lang);
 const waText = lang === 'fr' ? 'Bonjour, je souhaite prendre rendez-vous chez Oui Dental.' : 'السلام عليكم، أود حجز موعد في عيادة Oui Dental.';
+const fmt = (t: string) => (lang === 'fr' ? `${Number(t.slice(0, 2))} h${t.slice(3) === '00' ? '' : t.slice(3)}` : `${Number(t.slice(0, 2))}:${t.slice(3)}`);
 ---
 <div class:list={['contact', { 'no-map': !withMap }]}>
   <dl class="facts">
     <div>
       <dt>{s.address}</dt>
       <dd>
-        <address>{clinic.address[lang].map((l) => <span dir="auto">{l}</span>)}</address>
+        <address>{clinic.address[lang].map((l) => <span><bdi>{l}</bdi></span>)}</address>
         <a href={clinic.mapsUrl} rel="noopener" target="_blank">{s.openMaps}</a>
       </dd>
     </div>
@@ -24,9 +25,17 @@ const waText = lang === 'fr' ? 'Bonjour, je souhaite prendre rendez-vous chez Ou
     <div>
       <dt>{s.hours}</dt>
       <dd>
-        {clinic.hours.length
-          ? clinic.hours.map((h) => <span>{h.days} {h.time}</span>)
-          : <span>{s.hoursUnknown}</span>}
+        <p class="now" data-now data-open={s.openNow} data-closed={s.closedNow} hidden></p>
+        <table class="hours" data-hours>
+          <tbody>
+            {clinic.hours.map((h) => (
+              <tr data-day={h.day} data-open={h.open} data-close={h.close}>
+                <th scope="row">{h[lang]}</th>
+                <td dir="ltr">{h.open && h.close ? `${fmt(h.open)} – ${fmt(h.close)}` : <span lang={lang}>{s.closed}</span>}</td>
+              </tr>
+            ))}
+          </tbody>
+        </table>
       </dd>
     </div>
     <div>
@@ -52,10 +61,40 @@ const waText = lang === 'fr' ? 'Bonjour, je souhaite prendre rendez-vous chez Ou
   dt { font-size: var(--step--1); color: var(--ink-soft); margin-bottom: 0.25rem; }
   dd { margin: 0; display: grid; gap: 0.25rem; }
   address { font-style: normal; display: grid; }
-  .big { font-size: var(--step-2); font-weight: 500; color: var(--ink); text-decoration: none; }
+  .big { justify-self: start; font-size: var(--step-2); font-weight: 500; color: var(--ink); text-decoration: none; }
   .big:hover { color: var(--navy); }
   .actions { display: flex; flex-wrap: wrap; gap: 0.75rem; margin-top: var(--space-1); }
+  .hours { border-collapse: collapse; width: 100%; max-width: 20rem; }
+  .hours th, .hours td { padding: 0.25rem 0; font-weight: 400; text-align: start; }
+  .hours td { text-align: end; font-variant-numeric: tabular-nums; color: var(--ink-soft); }
+  [dir='rtl'] .hours td { text-align: left; }
+  .hours tr.today th, .hours tr.today td { color: var(--ink); font-weight: 500; }
+  .now { display: inline-flex; align-items: center; gap: 0.5rem; font-size: var(--step--1); color: var(--ink-soft); margin-bottom: 0.25rem; }
+  .now::before { content: ''; width: 0.5rem; height: 0.5rem; border-radius: 50%; background: var(--silver); }
+  .now.is-open { color: var(--ink); }
+  .now.is-open::before { background: #2e8b57; }
   .map { min-height: 22rem; border-radius: var(--radius-l); overflow: hidden; background: var(--mist); }
   .map iframe { width: 100%; height: 100%; min-height: 22rem; border: 0; display: block; }
   @media (max-width: 52rem) { .contact { grid-template-columns: 1fr; } }
 </style>
+
+<script>
+  // Jour et heure à Oran (Africa/Algiers), quel que soit le fuseau du visiteur
+  const parts = new Intl.DateTimeFormat('en-GB', { timeZone: 'Africa/Algiers', weekday: 'short', hour: '2-digit', minute: '2-digit', hour12: false }).formatToParts(new Date());
+  const get = (t: string) => parts.find((p) => p.type === t)?.value ?? '';
+  const day = ['Sun', 'Mon', 'Tue', 'Wed', 'Thu', 'Fri', 'Sat'].indexOf(get('weekday'));
+  const now = `${get('hour')}:${get('minute')}`;
+  document.querySelectorAll<HTMLTableElement>('[data-hours]').forEach((table) => {
+    const row = table.querySelector<HTMLTableRowElement>(`tr[data-day="${day}"]`);
+    if (!row) return;
+    row.classList.add('today');
+    const open = row.dataset.open, close = row.dataset.close;
+    const isOpen = !!open && !!close && now >= open && now < close;
+    const badge = table.parentElement?.querySelector<HTMLElement>('[data-now]');
+    if (badge) {
+      badge.textContent = isOpen ? badge.dataset.open! : badge.dataset.closed!;
+      badge.classList.toggle('is-open', isOpen);
+      badge.hidden = false;
+    }
+  });
+</script>

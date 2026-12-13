@@ -24,9 +24,19 @@ export const clinic = {
   // Fiche Google Maps de la clinique (coordonnées exactes : 35.709995, -0.5535422, Plus Code PC5W+XH Oran)
   mapsUrl: 'https://maps.google.com/?cid=17050741214172739317',
   mapsEmbed: 'https://maps.google.com/maps?q=Oui+Dental@35.709995,-0.5535422&z=17&hl=fr&output=embed',
-  // TODO: horaires de la semaine. Google Maps indique seulement « dimanche 09:00–17:00 ».
-  // Tant que c'est vide, le site invite à appeler.
-  hours: [] as { days: string; time: string }[],
+  // Horaires de la fiche Google Maps (relevés le 13/12/2026). Jours : 0 = dimanche … 6 = samedi.
+  hours: [
+    { day: 6, fr: 'Samedi', ar: 'السبت', open: '09:00', close: '17:00' },
+    { day: 0, fr: 'Dimanche', ar: 'الأحد', open: '09:00', close: '17:00' },
+    { day: 1, fr: 'Lundi', ar: 'الاثنين', open: '09:00', close: '17:00' },
+    { day: 2, fr: 'Mardi', ar: 'الثلاثاء', open: '09:00', close: '17:00' },
+    { day: 3, fr: 'Mercredi', ar: 'الأربعاء', open: '09:00', close: '17:00' },
+    { day: 4, fr: 'Jeudi', ar: 'الخميس', open: '09:00', close: '17:00' },
+    { day: 5, fr: 'Vendredi', ar: 'الجمعة', open: null, close: null },
+  ] as { day: number; fr: string; ar: string; open: string | null; close: string | null }[],
+  // Avis Google (fiche relevée le 13/12/2026)
+  rating: { value: 4.6, count: 32 },
+  reviewsUrl: 'https://www.google.com/maps/place/Oui+Dental/@35.709995,-0.5535422,17z/data=!4m8!3m7!1s0xd7e6339461b6bb3:0xeca066cbabe0f6f5!8m2!3d35.709995!4d-0.5535422!9m1!1b1!16s%2Fg%2F11p0zm2s7p',
   social: {
     instagram: 'https://www.instagram.com/ouidental_dr_fadia_senoussaoui/',
     facebook: 'https://www.facebook.com/ouidental',

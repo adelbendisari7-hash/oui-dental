@@ -9,6 +9,8 @@ import { clinic, whatsappLink } from '../config';
 import type { Service } from '../data/services';
 import { memberById } from '../data/team';
 import { casesFor } from '../data/cases';
+import { reviewsFor } from '../data/reviews';
+import Reviews from '../components/Reviews.astro';
 
 interface Props { lang: Lang; service: Service }
 const { lang, service } = Astro.props;
@@ -17,6 +19,7 @@ const fr = lang === 'fr';
 const c = service[lang];
 const docs = service.practitioners.map(memberById).filter(Boolean);
 const related = casesFor(service.slug);
+const said = reviewsFor(service.slug);
 const path = `/soins/${service.slug}`;
 const waText = fr ? `Bonjour, je souhaite un rendez-vous pour : ${c.name}.` : `السلام عليكم، أود حجز موعد لـ: ${c.name}.`;
 
@@ -78,6 +81,15 @@ const schema = [
         <div class="cases">
           {related.map((r) => <CaseFigure lang={lang} item={r} showService={false} />)}
         </div>
+      </div>
+    </section>
+  )}
+
+  {said.length > 0 && (
+    <section class="section">
+      <div class="wrap two">
+        <h2>{fr ? 'Témoignage' : 'شهادة'}</h2>
+        <Reviews lang={lang} items={said} summary={false} />
       </div>
     </section>
   )}

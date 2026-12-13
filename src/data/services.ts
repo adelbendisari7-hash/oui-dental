@@ -197,7 +197,7 @@ export const services: Service[] = [
     practitioners: ['senoussaoui', 'bouras'],
     fr: {
       name: 'Esthétique du sourire',
-      line: 'Facettes et composites pour corriger la forme, la couleur ou les espaces',
+      line: 'Facettes, composites et blanchiment pour corriger la forme, la couleur ou les espaces',
       title: 'Esthétique du sourire à Oran',
       intro:
         'Une dent tachée, cassée, trop courte ou un espace entre deux dents : l’esthétique dentaire corrige ces détails en gardant un sourire naturel. Le praticien choisit la solution qui préserve le plus possible vos dents.',
@@ -221,7 +221,7 @@ export const services: Service[] = [
     },
     ar: {
       name: 'تجميل الابتسامة',
-      line: 'قشور وكومبوزيت لتصحيح شكل الأسنان أو لونها أو الفراغات بينها',
+      line: 'قشور وكومبوزيت وتبييض لتصحيح شكل الأسنان أو لونها أو الفراغات بينها',
       title: 'تجميل الابتسامة في وهران',
       intro:
         'سنّ متصبغة أو مكسورة أو قصيرة، أو فراغ بين سنّين: يصحح تجميل الأسنان هذه التفاصيل مع الحفاظ على ابتسامة طبيعية. يختار الطبيب الحل الذي يحافظ على أسنانكم قدر الإمكان.',

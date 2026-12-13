@@ -40,6 +40,14 @@ const dentist = {
   founder: { '@type': 'Person', name: clinic.founder },
   geo: { '@type': 'GeoCoordinates', latitude: 35.709995, longitude: -0.5535422 },
   hasMap: clinic.mapsUrl,
+  openingHoursSpecification: clinic.hours
+    .filter((h) => h.open && h.close)
+    .map((h) => ({
+      '@type': 'OpeningHoursSpecification',
+      dayOfWeek: ['Sunday', 'Monday', 'Tuesday', 'Wednesday', 'Thursday', 'Friday', 'Saturday'][h.day],
+      opens: h.open,
+      closes: h.close,
+    })),
   sameAs: [clinic.social.instagram, clinic.social.facebook],
 };
 const jsonld = [dentist, ...schema];

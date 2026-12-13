@@ -19,6 +19,7 @@ npm run preview   # sert dist/ en local
 | Textes des pages soins (français et arabe) | `src/data/services.ts` |
 | Équipe | `src/data/team.ts` |
 | Cas cliniques (photos avant/après) | `src/data/cases.ts` et `src/assets/cases/` |
+| Avis Google affichés | `src/data/reviews.ts` (note et nombre d'avis dans `src/config.ts`) |
 | Pages Cabinet et Première visite | `src/data/pages.ts` |
 | Textes de l'interface (boutons, menus) | `src/i18n/ui.ts` |
 | Couleurs, typographie, espacements | `src/styles/global.css` |
@@ -30,8 +31,8 @@ Chaque page existe en deux versions : `/soins/implants` (français) et `/ar/soin
 Ces points sont marqués `TODO` dans le code.
 
 1. Le **0558 11 87 58** est-il bien sur WhatsApp ? Toutes les demandes de rendez-vous y arrivent.
-2. **Horaires** d'ouverture : tant qu'ils manquent, le site invite à appeler.
-3. Lien exact de la **fiche Google Maps** de la clinique (la carte pointe pour l'instant sur la Résidence Hasnaoui).
+2. **Horaires et avis** : repris de la fiche Google Maps le 13/12/2026 (samedi–jeudi 9 h–17 h, fermé le vendredi ; 4,6/5 sur 32 avis). À mettre à jour dans `src/config.ts` et `src/data/reviews.ts` si ça change.
+3. **Avis affichés** : extraits d'avis Google publics, prénom et initiale seulement. La clinique valide leur affichage au regard des règles de publicité médicale.
 4. **Équipe** : liste, titres et spécialités, et un portrait de chaque praticien.
 5. **Cas cliniques** : consentement écrit de chaque patient, et photos originales en haute définition (celles récupérées sur Instagram font environ 600 px).
 6. **Hygiène** : la section décrit des pratiques standard ; la clinique confirme ses protocoles réels.

@@ -1,0 +1,54 @@
+---
+/** Avis Google : la note réelle de la fiche et des extraits d'avis, avec le lien vers tous les avis. */
+import { type Lang } from '../i18n/ui';
+import { clinic } from '../config';
+import type { Review } from '../data/reviews';
+
+interface Props { lang: Lang; items: Review[]; summary?: boolean }
+const { lang, items, summary = true } = Astro.props;
+const fr = lang === 'fr';
+const score = fr ? String(clinic.rating.value).replace('.', ',') : String(clinic.rating.value);
+const L = fr
+  ? { out: 'sur 5', count: `${clinic.rating.count} avis Google`, all: `Lire les ${clinic.rating.count} avis sur Google`, note: '' }
+  : { out: 'من 5', count: `${clinic.rating.count} تقييمًا على Google`, all: `قراءة التقييمات الـ${clinic.rating.count} على Google`, note: 'التقييمات منشورة بلغتها الأصلية.' };
+---
+<div class:list={['reviews', { compact: !summary }]}>
+  {summary && (
+    <div class="score">
+      <p class="value"><span class="num" dir="ltr">{score}</span> <span class="out">{L.out}</span></p>
+      <p class="count">{L.count}</p>
+      <a href={clinic.reviewsUrl} rel="noopener" target="_blank">{L.all}</a>
+      {L.note && <p class="note">{L.note}</p>}
+    </div>
+  )}
+  <ul class="quotes">
+    {items.map((r) => (
+      <li>
+        <blockquote lang="fr" dir="ltr"><p>{r.text}</p></blockquote>
+        <p class="by"><span lang="fr">{r.author}</span>, {r.year}, Google</p>
+      </li>
+    ))}
+  </ul>
+</div>
+
+<style>
+  .reviews { display: grid; grid-template-columns: 14rem 1fr; gap: var(--space-4); align-items: start; }
+  .reviews.compact { grid-template-columns: 1fr; }
+  .score { display: grid; gap: 0.25rem; position: sticky; top: calc(var(--header-h) + 1.5rem); }
+  .value { display: flex; align-items: baseline; gap: 0.5rem; }
+  .num { font-size: var(--step-4); font-weight: 500; line-height: 1; letter-spacing: -0.03em; font-variant-numeric: tabular-nums; color: var(--navy); }
+  .out { color: var(--ink-soft); }
+  .count { color: var(--ink); }
+  .score a { font-size: var(--step--1); margin-top: 0.5rem; }
+  .note { font-size: var(--step--1); color: var(--ink-soft); }
+  .quotes { list-style: none; margin: 0; padding: 0; display: grid; grid-template-columns: repeat(auto-fit, minmax(min(100%, 16rem), 1fr)); gap: var(--space-4); }
+  .compact .quotes { grid-template-columns: 1fr; max-width: 40rem; }
+  .quotes li { display: grid; gap: 0.75rem; align-content: start; padding-top: var(--space-2); border-top: 1px solid var(--line); }
+  blockquote { margin: 0; }
+  blockquote p { line-height: 1.6; text-align: start; }
+  .by { font-size: var(--step--1); color: var(--ink-soft); }
+  @media (max-width: 52rem) {
+    .reviews { grid-template-columns: 1fr; }
+    .score { position: static; }
+  }
+</style>

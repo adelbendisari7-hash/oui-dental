@@ -25,7 +25,7 @@ const description = fr
     <aside class="aside">
       <h2>{fr ? 'Vous préférez appeler ?' : 'تفضلون الاتصال؟'}</h2>
       <a class="phone" href={`tel:${clinic.phone.tel}`}><Icon name="phone" /><span dir="ltr">{clinic.phone.display}</span></a>
-      <p>{s.hoursUnknown}</p>
+      <p>{s.hoursShort}</p>
       <div class="urgent">
         <strong>{s.emergency.title}</strong>
         <p>{s.emergency.text}</p>

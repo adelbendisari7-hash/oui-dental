@@ -11,6 +11,8 @@ import { clinic } from '../config';
 import { cases } from '../data/cases';
 import { team } from '../data/team';
 import { firstVisit } from '../data/pages';
+import { reviews } from '../data/reviews';
+import Reviews from '../components/Reviews.astro';
 import reception from '../assets/photos/accueil-cabinet.jpg';
 
 interface Props { lang: Lang }
@@ -28,6 +30,8 @@ const c = fr
       servicesTitle: 'Ce que nous soignons',
       servicesText: 'Chaque soin est suivi par le praticien qui s’y consacre au cabinet.',
       casesTitle: 'Des cas traités au cabinet',
+      reviewsTitle: 'Ce qu’en disent les patients',
+      ratingLine: `Noté ${String(clinic.rating.value).replace('.', ',')} sur 5 par ${clinic.rating.count} patients sur Google`,
       teamTitle: 'L’équipe',
       teamText: 'Une équipe de praticiens, chacun dans sa spécialité, sous le même toit.',
       cabinetTitle: 'Un cabinet clair, des règles d’hygiène strictes',
@@ -46,6 +50,8 @@ const c = fr
       servicesTitle: 'ما نعالجه',
       servicesText: 'يتابع كل علاج الطبيبُ المتخصص فيه داخل العيادة.',
       casesTitle: 'حالات عولجت في العيادة',
+      reviewsTitle: 'ماذا يقول المرضى',
+      ratingLine: `تقييم ${clinic.rating.value} من 5 من طرف ${clinic.rating.count} مريضًا على Google`,
       teamTitle: 'الفريق',
       teamText: 'فريق من الأطباء، كلٌّ في تخصصه، تحت سقف واحد.',
       cabinetTitle: 'عيادة مريحة وقواعد نظافة صارمة',
@@ -66,6 +72,7 @@ const c = fr
         <a class="btn" href={href(lang, '/rendez-vous')}><Icon name="calendar" />{s.book}</a>
         <a class="btn btn--quiet" href={`tel:${clinic.phone.tel}`}><Icon name="phone" /><span>{s.call} <span dir="ltr">{clinic.phone.display}</span></span></a>
       </div>
+      <p class="rating"><a href="#avis">{c.ratingLine}</a></p>
       <p class="urgent">
         <strong>{s.emergency.title}</strong> {s.emergency.text}{' '}
         <a href={href(lang, '/soins/urgences')}>{fr ? 'Que faire en attendant' : 'ماذا تفعلون في الانتظار'}</a>
@@ -102,7 +109,14 @@ const c = fr
     </div>
   </section>
 
-  <section class="section">
+  <section class="section" id="avis">
+    <div class="wrap">
+      <div class="section-head"><h2>{c.reviewsTitle}</h2></div>
+      <Reviews lang={lang} items={reviews.filter((r) => ['Sousou B.', 'Loulita M.', 'Lili B.'].includes(r.author))} />
+    </div>
+  </section>
+
+  <section class="section section--mist">
     <div class="wrap team">
       <div class="section-head">
         <h2>{c.teamTitle}</h2>
@@ -157,6 +171,8 @@ const c = fr
   .hero-actions { display: flex; flex-wrap: wrap; gap: 0.75rem; }
   .urgent { font-size: var(--step--1); color: var(--ink-soft); padding-inline-start: 1rem; border-inline-start: 2px solid var(--smile); max-width: 34rem; }
   .urgent strong { color: var(--ink); font-weight: 500; }
+  .rating { font-size: var(--step--1); margin-top: calc(var(--space-1) * -1); }
+  .rating a { color: var(--ink); }
   .hint { margin-top: 0.5rem; font-size: var(--step--1); color: var(--ink-soft); }
 
   .cases { display: grid; grid-template-columns: minmax(0, 0.8fr) minmax(0, 1.2fr); gap: var(--space-4) clamp(1.5rem, 4vw, 4rem); align-items: start; }
