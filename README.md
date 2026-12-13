@@ -37,7 +37,7 @@ Ces points sont marqués `TODO` dans le code.
 5. **Cas cliniques** : consentement écrit de chaque patient, et photos originales en haute définition (celles récupérées sur Instagram font environ 600 px).
 6. **Hygiène** : la section décrit des pratiques standard ; la clinique confirme ses protocoles réels.
 7. **Pages soins** : relecture par le praticien concerné, et de la version arabe par un arabophone.
-8. **Domaine** définitif : à renseigner dans `SITE_URL` (sinon `https://ouidental.dz` par défaut).
+8. **Domaine** définitif : à renseigner dans la variable `SITE_URL` sur Vercel (sinon l'adresse `oui-dental-eta.vercel.app`). Le site reste non indexé tant que `INDEXING=on` n'est pas défini.
 
 ## Choix techniques
 
