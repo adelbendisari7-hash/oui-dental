@@ -2,6 +2,7 @@
 import { Image } from 'astro:assets';
 import Base from '../layouts/Base.astro';
 import Intro from '../components/Intro.astro';
+import GoogleBadge from '../components/GoogleBadge.astro';
 import Icon from '../components/Icon.astro';
 import CaseFigure from '../components/CaseFigure.astro';
 import ServiceIndex from '../components/ServiceIndex.astro';
@@ -74,6 +75,7 @@ const c = fr
         <a class="btn" href={href(lang, '/rendez-vous')} data-hero-cta><Icon name="calendar" />{s.book}</a>
         <a class="btn btn--quiet hide-phone" href={`tel:${clinic.phone.tel}`}><Icon name="phone" /><span>{s.call} <span dir="ltr">{clinic.phone.display}</span></span></a>
       </div>
+      <GoogleBadge lang={lang} />
       <p class="urgent hide-phone">
         <strong>{s.emergency.title}</strong> {s.emergency.text}{' '}
         <a href={href(lang, '/soins/urgences')}>{fr ? 'Que faire en attendant' : 'ماذا تفعلون في الانتظار'}</a>
@@ -174,6 +176,7 @@ const c = fr
   .urgent { font-size: var(--step--1); color: var(--ink-soft); padding-inline-start: 1rem; border-inline-start: 2px solid var(--smile); max-width: 34rem; }
   .urgent strong { color: var(--ink); font-weight: 500; }
   .abroad { margin-top: var(--space-2); }
+  @media (max-width: 40rem) { .hero-text :global(.gbadge) { justify-self: stretch; justify-content: center; } }
   .hint { margin-top: 0.5rem; font-size: var(--step--1); color: var(--ink-soft); }
 
   .cases { display: grid; grid-template-columns: minmax(0, 0.8fr) minmax(0, 1.2fr); gap: var(--space-4) clamp(1.5rem, 4vw, 4rem); align-items: start; }

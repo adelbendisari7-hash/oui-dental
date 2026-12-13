@@ -1,7 +1,6 @@
 ---
 /** Écran d'entrée de l'accueil : le logo se construit, puis le visiteur entre. Une fois par visite. */
 import Icon from './Icon.astro';
-import GoogleBadge from './GoogleBadge.astro';
 import { t, href, type Lang } from '../i18n/ui';
 import logo from '../assets/logo-intro.svg?raw';
 
@@ -16,7 +15,6 @@ const other: Lang = fr ? 'ar' : 'fr';
   <div class="intro-body">
     <div class="intro-logo" aria-hidden="true" set:html={logo} />
     <p class="intro-title" id="intro-title">{fr ? 'Centre dentaire spécialisé à Oran' : 'مركز متخصص في طب الأسنان بوهران'}</p>
-    <div class="intro-rating"><GoogleBadge lang={lang} /></div>
     <div class="intro-actions">
       <button class="btn" type="button" data-enter>{fr ? 'Entrer' : 'دخول'}</button>
       <a class="btn btn--quiet" href={href(lang, '/rendez-vous')}><Icon name="calendar" />{s.book}</a>
@@ -43,9 +41,8 @@ const other: Lang = fr ? 'ar' : 'fr';
   .intro.leave { opacity: 0; transform: scale(1.03); pointer-events: none; }
   .intro-lang { position: absolute; top: 1.25rem; inset-inline-end: var(--gutter); }
   .intro-body { display: grid; justify-items: center; gap: var(--space-3); text-align: center; }
-  .intro-logo :global(svg) { width: min(62vw, 17rem); height: auto; max-height: 36vh; overflow: visible; }
+  .intro-logo :global(svg) { width: min(62vw, 17rem); height: auto; max-height: 46vh; overflow: visible; }
   .intro-title { font-size: var(--step-2); font-weight: 500; line-height: 1.35; max-width: 16em; animation: rise 600ms var(--ease-out) 900ms both; }
-  .intro-rating { animation: rise 600ms var(--ease-out) 1000ms both; }
   .intro-actions { display: flex; flex-wrap: wrap; justify-content: center; gap: 0.75rem; animation: rise 600ms var(--ease-out) 1100ms both; }
   .intro-actions .btn { min-width: 12rem; }
 
