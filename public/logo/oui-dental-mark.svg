@@ -1,0 +1,44 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 -125 812 960" role="img" aria-label="Oui Dental (symbole)">
+  <title>Oui Dental (symbole)</title>
+  <defs>
+    <linearGradient id="gSilver" x1="0" y1="0" x2="1" y2="0.35">
+      <stop offset="0" stop-color="#eef0f3"/><stop offset=".28" stop-color="#b9bfc7"/>
+      <stop offset=".55" stop-color="#7d858f"/><stop offset=".8" stop-color="#c9ced4"/><stop offset="1" stop-color="#5d646d"/>
+    </linearGradient>
+    <linearGradient id="gSwoosh" x1="0" y1="0" x2="1" y2="0.6">
+      <stop offset="0" stop-color="#2f6fc0"/><stop offset=".45" stop-color="#1c4e9c"/>
+      <stop offset=".75" stop-color="#3d86d4"/><stop offset="1" stop-color="#173f82"/>
+    </linearGradient>
+    <linearGradient id="gSmile" x1="0" y1="0" x2="0" y2="1">
+      <stop offset="0" stop-color="#3bb6ec"/><stop offset=".6" stop-color="#18a4e1"/><stop offset="1" stop-color="#0f86c4"/>
+    </linearGradient>
+    <linearGradient id="gThread" x1="0" y1="0" x2="1" y2="0">
+      <stop offset="0" stop-color="#cfe7f7"/><stop offset=".25" stop-color="#5ea8e2"/>
+      <stop offset=".65" stop-color="#1f56a6"/><stop offset=".88" stop-color="#2a68bd"/><stop offset="1" stop-color="#16408a"/>
+    </linearGradient>
+  </defs>
+  
+  <g opacity="1">
+    <mask id="od-gap" maskUnits="userSpaceOnUse" x="-100" y="-200" width="1100" height="1200"><rect x="-100" y="-200" width="1100" height="1200" fill="#fff"/><path d="M27,296 C150,352 336,358 462,300 C548,262 606,180 634,78 L674,102 C640,250 520,392 338,420 C218,438 110,400 37,330 Z" fill="#000" stroke="#000" stroke-width="18" stroke-linejoin="round"/><path d="M66,238 C40,244 22,262 24,282 C26,305 34,326 42,342 M614,86 C626,74 640,70 652,74 C672,82 684,116 686,150" fill="none" stroke="#000" stroke-width="42" stroke-linecap="round"/></mask>
+    <g mask="url(#od-gap)">
+    <path d="M80,252 C76,180 74,90 82,10 C90,-62 132,-102 198,-108 C266,-114 334,-88 392,-42 C424,-16 450,14 472,44 C440,36 405,18 372,4 C318,-20 262,-36 222,-30 C188,-25 168,-2 166,40 C163,110 164,180 164,250 C136,262 106,262 80,252 Z" fill="url(#gSilver)"/>
+    <path d="M244,42 C300,52 352,80 414,76 C496,70 560,-2 640,-40 C700,-70 768,-46 786,18 C802,84 766,178 722,262 C736,182 742,108 706,70 C676,40 636,52 598,80 C548,116 470,128 404,118 C336,106 288,74 244,42 Z" fill="url(#gSwoosh)"/>
+    <path d="M222,462 C354.0,433.4 454.0,388.2 592,370 C612,366 622,380 616,396.0 C614,416 606,422 590,422 C454.0,450.6 354.0,477.6 222,462 Z" fill="url(#gThread)"/>
+    <path d="M236,548 C354.0,522.7 454.0,484.1 578,468 C598,464 608,478 602,491.0 C600,508 592,514 576,514 C454.0,539.3 354.0,561.8 236,548 Z" fill="url(#gThread)"/>
+    <path d="M244,628 C351.0,606.0 451.0,574.0 564,560 C584,556 594,570 588,580.0 C586,594 578,600 562,600 C451.0,622.0 351.0,640.0 244,628 Z" fill="url(#gThread)"/>
+    <path d="M254,704 C348.0,684.2 448.0,658.6 548,646 C568,642 578,656 572,664.0 C570,676 562,682 546,682 C448.0,701.8 348.0,714.8 254,704 Z" fill="url(#gThread)"/>
+    <path d="M280,770 C354.0,753.5 454.0,732.5 534,722 C554,718 564,732 558,737.0 C556,746 548,752 532,752 C454.0,768.5 354.0,779.0 280,770 Z" fill="url(#gThread)"/>
+    <path d="M312,826 C363.0,812.8 463.0,798.4 520,790 C540,786 550,800 544,802.0 C542,808 534,814 518,814 C463.0,827.2 363.0,833.2 312,826 Z" fill="url(#gThread)"/>
+    <path d="M594,373 C610,370 618,382 614,396.0" fill="none" stroke="#bfe0f6" stroke-width="4" stroke-linecap="round" opacity=".7"/>
+    <path d="M580,471 C596,468 604,480 600,491.0" fill="none" stroke="#bfe0f6" stroke-width="4" stroke-linecap="round" opacity=".7"/>
+    <path d="M566,563 C582,560 590,572 586,580.0" fill="none" stroke="#bfe0f6" stroke-width="4" stroke-linecap="round" opacity=".7"/>
+    <path d="M550,649 C566,646 574,658 570,664.0" fill="none" stroke="#bfe0f6" stroke-width="4" stroke-linecap="round" opacity=".7"/>
+    <path d="M536,725 C552,722 560,734 556,737.0" fill="none" stroke="#bfe0f6" stroke-width="4" stroke-linecap="round" opacity=".7"/>
+    <path d="M522,793 C538,790 546,802 542,802.0" fill="none" stroke="#bfe0f6" stroke-width="4" stroke-linecap="round" opacity=".7"/>
+    </g>
+    <path d="M674,102 C640,250 520,392 338,420 C218,438 110,400 37,330" transform="translate(1,4)" fill="none" stroke="#123f7a" stroke-width="10" stroke-linecap="round"/>
+    <path d="M66,238 C40,244 22,262 24,282 C26,305 34,326 42,342 M614,86 C626,74 640,70 652,74 C672,82 684,116 686,150" transform="translate(2,5)" fill="none" stroke="#123f7a" stroke-width="24" stroke-linecap="round"/>
+    <path d="M27,296 C150,352 336,358 462,300 C548,262 606,180 634,78 L674,102 C640,250 520,392 338,420 C218,438 110,400 37,330 Z" fill="url(#gSmile)"/>
+    <path d="M66,238 C40,244 22,262 24,282 C26,305 34,326 42,342 M614,86 C626,74 640,70 652,74 C672,82 684,116 686,150" fill="none" stroke="#1ea8e4" stroke-width="24" stroke-linecap="round"/>
+  </g>
+</svg>

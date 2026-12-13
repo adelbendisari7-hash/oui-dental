@@ -1,0 +1,22 @@
+---
+import Base from '../layouts/Base.astro';
+import Icon from '../components/Icon.astro';
+import { t, href } from '../i18n/ui';
+import { clinic } from '../config';
+const s = t('fr');
+---
+<Base lang="fr" path="/404" title={s.notFound.title} description={s.notFound.text}>
+  <section class="wrap nf">
+    <h1>{s.notFound.title}</h1>
+    <p class="lede">{s.notFound.text}</p>
+    <div class="actions">
+      <a class="btn" href={href('fr', '/')}>{s.notFound.home}</a>
+      <a class="btn btn--quiet" href={`tel:${clinic.phone.tel}`}><Icon name="phone" /><span dir="ltr">{clinic.phone.display}</span></a>
+    </div>
+    <p lang="ar" dir="rtl" class="ar"><a href={href('ar', '/')}>{t('ar').notFound.home}</a></p>
+  </section>
+</Base>
+<style>
+  .nf { display: grid; gap: var(--space-3); justify-items: start; padding-block: var(--space-5); }
+  .actions { display: flex; flex-wrap: wrap; gap: 0.75rem; }
+</style>

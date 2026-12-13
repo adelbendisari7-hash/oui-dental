@@ -1,0 +1,58 @@
+---
+import Base from '../layouts/Base.astro';
+import PageHead from '../components/PageHead.astro';
+import Icon from '../components/Icon.astro';
+import { t, href, type Lang } from '../i18n/ui';
+import { team } from '../data/team';
+import { serviceBySlug } from '../data/services';
+
+interface Props { lang: Lang }
+const { lang } = Astro.props;
+const s = t(lang);
+const fr = lang === 'fr';
+const title = fr ? 'L’équipe' : 'الفريق';
+const lede = fr
+  ? 'Oui Dental réunit des praticiens de plusieurs spécialités. Vous êtes soigné par celui ou celle qui pratique ce soin au quotidien.'
+  : 'تجمع Oui Dental أطباء من عدة تخصصات. يعالجكم الطبيب الذي يمارس هذا العلاج يوميًا.';
+const description = fr
+  ? 'Les praticiens de Oui Dental à Oran : Dr Fadia Senoussaoui (implants, gencives), Dr Bachir Hamane (orthodontie), Dr Guerroudji (prothèse), Dr Manel Bouras (soins).'
+  : 'أطباء Oui Dental في وهران: د. فادية سنوساوي (الزرعات، اللثة)، د. بشير حمان (التقويم)، د. قرودجي (التركيبات)، د. منال بوراس (العلاج).';
+---
+<Base lang={lang} path="/equipe" title={title} description={description}>
+  <PageHead lang={lang} title={title} lede={lede} />
+  <section class="wrap pad">
+    <ul class="team">
+      {team.map((m) => (
+        <li id={m.id}>
+          <div class="who">
+            <h2>{m.name}</h2>
+            <p class="role">{m.role[lang]}</p>
+          </div>
+          <div class="what">
+            <p>{m.focus[lang]}</p>
+            <p class="links">
+              {m.services.map((sl) => {
+                const sv = serviceBySlug(sl);
+                return sv && <a href={href(lang, `/soins/${sl}`)}>{sv[lang].name}</a>;
+              })}
+              {m.instagram && <a class="ig" href={m.instagram} rel="noopener" target="_blank"><Icon name="instagram" />{s.instagram}</a>}
+            </p>
+          </div>
+        </li>
+      ))}
+    </ul>
+  </section>
+</Base>
+
+<style>
+  .pad { padding-bottom: var(--space-5); }
+  .team { list-style: none; margin: 0; padding: 0; border-top: 1px solid var(--line); }
+  .team li { display: grid; grid-template-columns: 1fr 1.4fr; gap: var(--space-2) var(--space-4); padding-block: var(--space-4); border-bottom: 1px solid var(--line); scroll-margin-top: calc(var(--header-h) + 1rem); }
+  h2 { font-size: var(--step-2); }
+  .role { color: var(--navy); font-weight: 500; margin-top: 0.25rem; }
+  .what { display: grid; gap: var(--space-2); align-content: start; max-width: 34rem; }
+  .links { display: flex; flex-wrap: wrap; gap: 0.5rem 1.25rem; font-size: var(--step--1); }
+  .ig { display: inline-flex; align-items: center; gap: 0.5rem; }
+  .ig :global(svg) { width: 1rem; height: 1rem; }
+  @media (max-width: 52rem) { .team li { grid-template-columns: 1fr; } }
+</style>

@@ -1,0 +1,77 @@
+---
+import Icon from './Icon.astro';
+import { t, href, type Lang } from '../i18n/ui';
+import { clinic } from '../config';
+import { services } from '../data/services';
+
+interface Props { lang: Lang; path: string }
+const { lang } = Astro.props;
+const s = t(lang);
+const year = new Date().getFullYear();
+---
+<footer class="site-footer">
+  <div class="wrap grid">
+    <div class="id">
+      <img src="/logo/oui-dental-lockup-white.svg" alt="Oui Dental" width="182" height="60" loading="lazy" />
+      <p>{s.footerNote}</p>
+      <address>
+        {clinic.address[lang].map((l) => <span dir="auto">{l}</span>)}
+      </address>
+    </div>
+
+    <div>
+      <h2 class="col-title">{s.nav.soins}</h2>
+      <ul>
+        {services.map((sv) => <li><a href={href(lang, `/soins/${sv.slug}`)}>{sv[lang].name}</a></li>)}
+      </ul>
+    </div>
+
+    <div>
+      <h2 class="col-title">{lang === 'fr' ? 'Le cabinet' : 'العيادة'}</h2>
+      <ul>
+        <li><a href={href(lang, '/sourires')}>{s.nav.sourires}</a></li>
+        <li><a href={href(lang, '/equipe')}>{s.nav.equipe}</a></li>
+        <li><a href={href(lang, '/cabinet')}>{s.nav.cabinet}</a></li>
+        <li><a href={href(lang, '/premiere-visite')}>{lang === 'fr' ? 'Votre première visite' : 'زيارتكم الأولى'}</a></li>
+        <li><a href={href(lang, '/rendez-vous')}>{s.book}</a></li>
+      </ul>
+    </div>
+
+    <div>
+      <h2 class="col-title">{s.nav.contact}</h2>
+      <ul class="contact">
+        <li><a href={`tel:${clinic.phone.tel}`}><Icon name="phone" /><span dir="ltr">{clinic.phone.display}</span></a></li>
+        <li><a href={`mailto:${clinic.email}`}><Icon name="mail" />{clinic.email}</a></li>
+        <li><a href={clinic.social.instagram} rel="noopener" target="_blank"><Icon name="instagram" />{s.instagram}</a></li>
+        <li><a href={clinic.social.facebook} rel="noopener" target="_blank"><Icon name="facebook" />{s.facebook}</a></li>
+      </ul>
+    </div>
+  </div>
+  <div class="wrap legal">
+    <p>© {year} {clinic.name}. {s.rights}</p>
+  </div>
+</footer>
+
+<style>
+  .site-footer { background: var(--ink); color: rgb(255 255 255 / 0.78); padding-block: var(--space-5) var(--space-4); }
+  .grid { display: grid; gap: var(--space-4); grid-template-columns: 1.4fr 1fr 1fr 1.1fr; }
+  .id img { height: 2.75rem; width: auto; margin-bottom: var(--space-2); }
+  .id p { margin-bottom: var(--space-2); }
+  address { font-style: normal; display: grid; }
+  .col-title { font-size: var(--step-0); font-weight: 500; color: var(--white); letter-spacing: 0; margin-bottom: var(--space-2); }
+  ul { list-style: none; margin: 0; padding: 0; display: grid; gap: 0.5rem; }
+  a { color: rgb(255 255 255 / 0.86); text-decoration: none; }
+  a:hover { color: var(--white); text-decoration: underline; }
+  .contact a { display: inline-flex; align-items: center; gap: 0.5rem; white-space: nowrap; }
+  .contact :global(svg) { width: 1.25rem; height: 1.25rem; flex: none; opacity: 0.8; }
+  :focus-visible { outline-color: var(--white); }
+  .legal { margin-top: var(--space-4); font-size: var(--step--1); color: rgb(255 255 255 / 0.6); }
+  .legal p { padding-top: var(--space-3); border-top: 1px solid rgb(255 255 255 / 0.12); }
+  @media (max-width: 60rem) {
+    .grid { grid-template-columns: 1fr 1fr; }
+    .id { grid-column: 1 / -1; }
+  }
+  @media (max-width: 30rem) { .grid { grid-template-columns: 1fr; } }
+  /* Place pour la barre d'actions mobile */
+  @media (max-width: 60rem) { .site-footer { padding-bottom: calc(var(--space-4) + 5rem + env(safe-area-inset-bottom)); } }
+</style>

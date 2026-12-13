@@ -1,0 +1,62 @@
+---
+import Base from '../layouts/Base.astro';
+import PageHead from '../components/PageHead.astro';
+import CaseFigure from '../components/CaseFigure.astro';
+import { t, href, type Lang } from '../i18n/ui';
+import { cases } from '../data/cases';
+import { services } from '../data/services';
+
+interface Props { lang: Lang }
+const { lang } = Astro.props;
+const s = t(lang);
+const fr = lang === 'fr';
+const title = fr ? 'Cas cliniques' : 'حالات علاجية';
+const lede = fr
+  ? 'Des traitements réalisés au cabinet, photographiés avant et après. Faites glisser la photo pour comparer.'
+  : 'علاجات أُنجزت في العيادة، مصورة قبل وبعد. اسحبوا الصورة للمقارنة.';
+const description = fr
+  ? 'Avant et après : implants, greffe de gencive, sourire gingival, prothèses et restaurations réalisés au cabinet Oui Dental à Oran.'
+  : 'قبل وبعد: زرعات، ترقيع اللثة، الابتسامة اللثوية، تركيبات وترميمات أُنجزت في عيادة Oui Dental بوهران.';
+// Regroupés par soin, dans l'ordre de l'index
+const groups = services
+  .map((sv) => ({ sv, items: cases.filter((c) => c.service === sv.slug) }))
+  .filter((g) => g.items.length);
+---
+<Base lang={lang} path="/sourires" title={title} description={description}>
+  <PageHead lang={lang} title={title} lede={lede}>
+    <p class="note">{s.caseNote}</p>
+    <nav class="filters" aria-label={fr ? 'Cas par soin' : 'الحالات حسب العلاج'}>
+      {groups.map((g) => <a href={`#${g.sv.slug}`}>{g.sv[lang].name}</a>)}
+    </nav>
+  </PageHead>
+
+  {groups.map((g, i) => (
+    <section class:list={['section', { 'section--mist': i % 2 === 0 }]} id={g.sv.slug}>
+      <div class="wrap">
+        <div class="head">
+          <h2>{g.sv[lang].name}</h2>
+          <a href={href(lang, `/soins/${g.sv.slug}`)}>{s.seeService}</a>
+        </div>
+        <div class="grid">
+          {g.items.map((c) => <CaseFigure lang={lang} item={c} showService={false} sizes="(max-width: 52rem) 100vw, 34rem" />)}
+        </div>
+      </div>
+    </section>
+  ))}
+</Base>
+
+<style>
+  .note { color: var(--ink-soft); font-size: var(--step--1); max-width: 40em; }
+  .filters { display: flex; flex-wrap: wrap; gap: 0.5rem; margin-top: var(--space-1); }
+  .filters a {
+    display: inline-flex; align-items: center; min-height: 2.5rem; padding: 0.5rem 1rem;
+    border: 1.5px solid var(--line); border-radius: 999px; color: var(--ink); text-decoration: none;
+    transition: transform 100ms var(--ease-out), border-color 140ms ease;
+  }
+  .filters a:hover { border-color: var(--navy); color: var(--navy); }
+  .filters a:active { transform: scale(0.97); }
+  .head { display: flex; flex-wrap: wrap; align-items: baseline; justify-content: space-between; gap: var(--space-2); margin-bottom: var(--space-3); }
+  .grid { display: flex; flex-wrap: wrap; gap: var(--space-4); align-items: flex-start; }
+  .grid > :global(*) { flex: 1 1 22rem; }
+  .grid > :global(.tall) { flex: 0 1 21rem; }
+</style>

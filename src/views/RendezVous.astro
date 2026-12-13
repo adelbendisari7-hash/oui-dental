@@ -1,0 +1,47 @@
+---
+import Base from '../layouts/Base.astro';
+import PageHead from '../components/PageHead.astro';
+import BookingForm from '../components/BookingForm.astro';
+import Icon from '../components/Icon.astro';
+import { t, type Lang } from '../i18n/ui';
+import { clinic } from '../config';
+
+interface Props { lang: Lang }
+const { lang } = Astro.props;
+const s = t(lang);
+const fr = lang === 'fr';
+const title = fr ? 'Prendre rendez-vous' : 'حجز موعد';
+const lede = fr
+  ? 'Remplissez ces trois étapes : la demande part sur WhatsApp et la clinique vous confirme le créneau.'
+  : 'املؤوا هذه الخطوات الثلاث: يُرسل الطلب عبر واتساب وتؤكد لكم العيادة الموعد.';
+const description = fr
+  ? 'Prendre rendez-vous chez Oui Dental à Oran : demande en ligne envoyée par WhatsApp, ou par téléphone au 0558 11 87 58.'
+  : 'حجز موعد في Oui Dental بوهران: طلب عبر الإنترنت يُرسل بواتساب، أو بالهاتف على الرقم 0558 11 87 58.';
+---
+<Base lang={lang} path="/rendez-vous" title={title} description={description}>
+  <PageHead lang={lang} title={title} lede={lede} />
+  <div class="wrap layout">
+    <BookingForm lang={lang} />
+    <aside class="aside">
+      <h2>{fr ? 'Vous préférez appeler ?' : 'تفضلون الاتصال؟'}</h2>
+      <a class="phone" href={`tel:${clinic.phone.tel}`}><Icon name="phone" /><span dir="ltr">{clinic.phone.display}</span></a>
+      <p>{s.hoursUnknown}</p>
+      <div class="urgent">
+        <strong>{s.emergency.title}</strong>
+        <p>{s.emergency.text}</p>
+      </div>
+    </aside>
+  </div>
+</Base>
+
+<style>
+  .layout { display: grid; grid-template-columns: 1fr 18rem; gap: var(--space-5); align-items: start; padding-bottom: var(--space-5); }
+  .aside { position: sticky; top: calc(var(--header-h) + 1.5rem); display: grid; gap: 0.75rem; padding: var(--space-3); border-radius: var(--radius-m); background: var(--mist); }
+  .aside h2 { font-size: var(--step-1); letter-spacing: 0; }
+  .phone { display: inline-flex; align-items: center; gap: 0.5rem; font-size: var(--step-2); font-weight: 500; color: var(--ink); text-decoration: none; }
+  .phone :global(svg) { width: 1.5rem; height: 1.5rem; color: var(--navy); }
+  .aside p { color: var(--ink-soft); font-size: var(--step--1); }
+  .urgent { margin-top: var(--space-1); padding-top: var(--space-2); border-top: 1px solid var(--line); }
+  .urgent strong { font-weight: 500; }
+  @media (max-width: 60rem) { .layout { grid-template-columns: 1fr; } .aside { position: static; } }
+</style>

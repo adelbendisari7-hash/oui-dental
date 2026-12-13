@@ -1,0 +1,45 @@
+---
+import { Image } from 'astro:assets';
+import Base from '../layouts/Base.astro';
+import PageHead from '../components/PageHead.astro';
+import ContactBlock from '../components/ContactBlock.astro';
+import Steps from '../components/Steps.astro';
+import { type Lang } from '../i18n/ui';
+import { cabinet } from '../data/pages';
+import reception from '../assets/photos/accueil-cabinet.jpg';
+
+interface Props { lang: Lang }
+const { lang } = Astro.props;
+const c = cabinet[lang];
+const alt = lang === 'fr'
+  ? 'L’accueil du cabinet Oui Dental : comptoir blanc au logo de la clinique, panneaux en bois clair, plantes'
+  : 'استقبال عيادة Oui Dental: مكتب أبيض يحمل شعار العيادة، ألواح خشبية فاتحة ونباتات';
+---
+<Base lang={lang} path="/cabinet" title={c.title} description={c.meta}>
+  <PageHead lang={lang} title={c.title} lede={c.lede} />
+  <div class="wrap">
+    <Image class="photo" src={reception} alt={alt} widths={[480, 960]} sizes="(max-width: 74rem) 100vw, 74rem" loading="eager" />
+  </div>
+
+  <section class="section">
+    <div class="wrap">
+      <div class="section-head">
+        <h2>{c.hygieneTitle}</h2>
+        <p>{c.hygieneText}</p>
+      </div>
+      <Steps steps={c.hygiene} numbered={false} />
+    </div>
+  </section>
+
+  <section class="section section--mist">
+    <div class="wrap">
+      <div class="section-head"><h2>{c.accessTitle}</h2></div>
+      <ContactBlock lang={lang} />
+    </div>
+  </section>
+</Base>
+
+<style>
+  .wrap :global(.photo) { width: 100%; aspect-ratio: 16 / 8; object-fit: cover; object-position: 50% 45%; border-radius: var(--radius-l); }
+  @media (max-width: 40rem) { .wrap :global(.photo) { aspect-ratio: 4 / 3; } }
+</style>

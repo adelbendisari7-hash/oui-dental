@@ -1,0 +1,163 @@
+@import '@fontsource-variable/readex-pro/wght.css';
+
+/* ------------------------------------------------------------------
+   Oui Dental : tokens
+   Palette tirée du logo (marine, bleu sourire, argent) et du cabinet
+   (blanc, vert d'eau de la niche d'accueil).
+------------------------------------------------------------------- */
+:root {
+  --white: #ffffff;
+  --mist: #eef3f7;      /* fonds de section, dérivé du bleu brume du logo */
+  --mint: #d5ebe6;      /* niche d'accueil du cabinet : section hygiène */
+  --navy: #2c517f;      /* marine du logo : actions, liens */
+  --navy-press: #22426a;
+  --ink: #14233a;       /* texte */
+  --ink-soft: #4a5a70;  /* texte secondaire (AA sur blanc et sur mist) */
+  --smile: #18a4e1;     /* bleu sourire : curseur, détails. Jamais du texte. */
+  --silver: #949ba6;    /* argent : filets */
+  --line: #d9e1e9;
+
+  --font: 'Readex Pro Variable', 'Readex Pro', system-ui, sans-serif;
+
+  /* Échelle typographique (rapport ~1.25), en rem pour suivre la taille choisie par l'utilisateur */
+  --step--1: 0.875rem;
+  --step-0: 1.0625rem;
+  --step-1: 1.3125rem;
+  --step-2: 1.625rem;
+  --step-3: clamp(1.9rem, 1.4rem + 1.8vw, 2.6rem);
+  --step-4: clamp(2.4rem, 1.6rem + 3.4vw, 4.1rem);
+
+  --space-1: 0.5rem;
+  --space-2: 1rem;
+  --space-3: 1.5rem;
+  --space-4: 2.5rem;
+  --space-5: clamp(3.5rem, 2.5rem + 4vw, 6.5rem);
+
+  --radius-s: 0.5rem;    /* boutons, champs */
+  --radius-m: 1rem;      /* blocs */
+  --radius-l: 1.5rem;    /* photos */
+
+  --wrap: 74rem;
+  --gutter: clamp(1.25rem, 0.5rem + 3vw, 2.75rem);
+  --header-h: 4.25rem;
+
+  /* Ressort critique (apple-design : damping 1.0, response ~0.35s) approché en CSS */
+  --ease-out: cubic-bezier(0.22, 1, 0.36, 1);
+}
+
+*, *::before, *::after { box-sizing: border-box; }
+
+html {
+  -webkit-text-size-adjust: 100%;
+  scroll-padding-top: calc(var(--header-h) + 1rem);
+}
+
+body {
+  margin: 0;
+  font-family: var(--font);
+  font-size: var(--step-0);
+  font-weight: 400;
+  line-height: 1.6;
+  color: var(--ink);
+  background: var(--white);
+  font-optical-sizing: auto;
+  text-rendering: optimizeLegibility;
+}
+
+img, svg, video { display: block; max-width: 100%; height: auto; }
+
+h1, h2, h3, h4 { margin: 0; color: var(--ink); text-wrap: balance; }
+p { margin: 0; text-wrap: pretty; }
+
+h1 { font-size: var(--step-4); font-weight: 500; line-height: 1.04; letter-spacing: -0.032em; }
+h2 { font-size: var(--step-3); font-weight: 500; line-height: 1.1; letter-spacing: -0.024em; }
+h3 { font-size: var(--step-1); font-weight: 500; line-height: 1.25; letter-spacing: 0; }
+
+/* L'arabe : jamais d'espacement entre les lettres (il casserait les liaisons), interligne plus haut */
+[dir='rtl'] body { line-height: 1.8; font-weight: 400; }
+[dir='rtl'] h1, [dir='rtl'] h2, [dir='rtl'] h3 { letter-spacing: 0; line-height: 1.35; }
+[dir='rtl'] h1 { line-height: 1.25; }
+
+a { color: var(--navy); text-underline-offset: 0.18em; text-decoration-thickness: 1px; }
+a:hover { text-decoration-thickness: 2px; }
+
+:focus-visible {
+  outline: 3px solid var(--navy);
+  outline-offset: 3px;
+  border-radius: 4px;
+}
+
+::selection { background: var(--smile); color: var(--white); }
+
+.wrap {
+  width: 100%;
+  max-width: calc(var(--wrap) + 2 * var(--gutter));
+  margin-inline: auto;
+  padding-inline: var(--gutter);
+}
+
+.lede { font-size: var(--step-1); line-height: 1.5; color: var(--ink-soft); max-width: 38em; }
+[dir='rtl'] .lede { line-height: 1.75; }
+
+.prose { max-width: 40em; }
+
+.visually-hidden {
+  position: absolute !important;
+  width: 1px; height: 1px; overflow: hidden;
+  clip: rect(0 0 0 0); clip-path: inset(50%); white-space: nowrap;
+}
+
+.skip-link {
+  position: absolute; inset-inline-start: var(--gutter); top: -4rem; z-index: 100;
+  background: var(--ink); color: var(--white); padding: 0.75rem 1rem; border-radius: var(--radius-s);
+}
+.skip-link:focus { top: 0.75rem; }
+
+/* ------------------------------------------------------------------
+   Boutons : retour visuel à l'appui, pas au relâchement (apple-design §1)
+------------------------------------------------------------------- */
+.btn {
+  --btn-bg: var(--navy);
+  --btn-fg: var(--white);
+  display: inline-flex; align-items: center; justify-content: center; gap: 0.6em;
+  min-height: 3rem; padding: 0.75rem 1.25rem;
+  font: inherit; font-weight: 500; font-size: var(--step-0); line-height: 1.2;
+  color: var(--btn-fg); background: var(--btn-bg);
+  border: 1.5px solid var(--btn-bg); border-radius: var(--radius-s);
+  text-decoration: none; cursor: pointer;
+  transition: transform 120ms var(--ease-out), background-color 160ms ease;
+  -webkit-tap-highlight-color: transparent;
+  touch-action: manipulation;
+}
+.btn:hover { --btn-bg: var(--navy-press); text-decoration: none; }
+.btn:active { transform: scale(0.97); transition-duration: 60ms; }
+.btn svg { width: 1.2em; height: 1.2em; flex: none; }
+
+.btn--quiet { --btn-bg: transparent; --btn-fg: var(--navy); border-color: var(--line); }
+.btn--quiet:hover { --btn-bg: var(--mist); }
+.section--mint .btn--quiet, .section--mist .btn--quiet { --btn-bg: rgb(255 255 255 / 0.65); border-color: rgb(20 35 58 / 0.12); }
+.section--mint .btn--quiet:hover, .section--mist .btn--quiet:hover { --btn-bg: var(--white); }
+
+.btn--wa { --btn-bg: var(--navy); }
+
+/* ------------------------------------------------------------------
+   Sections
+------------------------------------------------------------------- */
+.section { padding-block: var(--space-5); }
+.section--mist { background: var(--mist); }
+.section--mint { background: var(--mint); }
+
+.section-head { display: grid; gap: var(--space-2); margin-bottom: var(--space-4); max-width: 44rem; }
+.section-head p { color: var(--ink-soft); }
+
+/* ------------------------------------------------------------------
+   Préférences d'accessibilité (apple-design §14)
+------------------------------------------------------------------- */
+@media (prefers-reduced-motion: reduce) {
+  *, *::before, *::after {
+    animation-duration: 0.01ms !important;
+    animation-iteration-count: 1 !important;
+    transition-duration: 0.01ms !important;
+    scroll-behavior: auto !important;
+  }
+}

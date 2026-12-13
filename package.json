@@ -1,0 +1,20 @@
+{
+  "name": "oui-dental-site",
+  "version": "1.0.0",
+  "description": "",
+  "scripts": {
+    "dev": "astro dev",
+    "build": "astro build",
+    "preview": "astro preview",
+    "check": "astro check"
+  },
+  "keywords": [],
+  "author": "",
+  "license": "ISC",
+  "type": "module",
+  "dependencies": {
+    "@fontsource-variable/readex-pro": "^5.3.1",
+    "astro": "^7.5.1"
+  },
+  "private": true
+}

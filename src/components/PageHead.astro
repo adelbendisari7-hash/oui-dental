@@ -1,0 +1,29 @@
+---
+/** En-tête des pages intérieures : fil d'Ariane, titre, chapô. */
+import { href, type Lang } from '../i18n/ui';
+interface Props { lang: Lang; title: string; lede?: string; crumbs?: { label: string; path: string }[] }
+const { lang, title, lede, crumbs = [] } = Astro.props;
+const home = lang === 'fr' ? 'Accueil' : 'الرئيسية';
+---
+<header class="page-head wrap">
+  {crumbs.length > 0 && (
+    <nav aria-label={lang === 'fr' ? 'Fil d’Ariane' : 'مسار التصفح'}>
+      <ol>
+        <li><a href={href(lang, '/')}>{home}</a></li>
+        {crumbs.map((c) => <li><a href={href(lang, c.path)}>{c.label}</a></li>)}
+      </ol>
+    </nav>
+  )}
+  <h1>{title}</h1>
+  {lede && <p class="lede">{lede}</p>}
+  <slot />
+</header>
+
+<style>
+  .page-head { display: grid; gap: var(--space-2); padding-block: clamp(1.5rem, 1rem + 3vw, 3.5rem) var(--space-4); }
+  ol { list-style: none; margin: 0; padding: 0; display: flex; flex-wrap: wrap; gap: 0.25rem 0.5rem; font-size: var(--step--1); color: var(--ink-soft); }
+  li + li::before { content: '/'; margin-inline-end: 0.5rem; color: var(--silver); }
+  a { color: var(--ink-soft); text-decoration: none; }
+  a:hover { color: var(--navy); text-decoration: underline; }
+  h1 { font-size: var(--step-4); max-width: 18em; }
+</style>

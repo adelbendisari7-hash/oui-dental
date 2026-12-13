@@ -1,0 +1,61 @@
+---
+import Icon from './Icon.astro';
+import { t, href, type Lang } from '../i18n/ui';
+import { clinic, whatsappLink } from '../config';
+
+interface Props { lang: Lang; withMap?: boolean }
+const { lang, withMap = true } = Astro.props;
+const s = t(lang);
+const waText = lang === 'fr' ? 'Bonjour, je souhaite prendre rendez-vous chez Oui Dental.' : 'السلام عليكم، أود حجز موعد في عيادة Oui Dental.';
+---
+<div class:list={['contact', { 'no-map': !withMap }]}>
+  <dl class="facts">
+    <div>
+      <dt>{s.address}</dt>
+      <dd>
+        <address>{clinic.address[lang].map((l) => <span dir="auto">{l}</span>)}</address>
+        <a href={clinic.mapsUrl} rel="noopener" target="_blank">{s.openMaps}</a>
+      </dd>
+    </div>
+    <div>
+      <dt>{s.phone}</dt>
+      <dd><a class="big" href={`tel:${clinic.phone.tel}`} dir="ltr">{clinic.phone.display}</a></dd>
+    </div>
+    <div>
+      <dt>{s.hours}</dt>
+      <dd>
+        {clinic.hours.length
+          ? clinic.hours.map((h) => <span>{h.days} {h.time}</span>)
+          : <span>{s.hoursUnknown}</span>}
+      </dd>
+    </div>
+    <div>
+      <dt>{s.email}</dt>
+      <dd><a href={`mailto:${clinic.email}`}>{clinic.email}</a></dd>
+    </div>
+    <div class="actions">
+      <a class="btn" href={href(lang, '/rendez-vous')}><Icon name="calendar" />{s.book}</a>
+      <a class="btn btn--quiet" href={whatsappLink(waText)} rel="noopener" target="_blank"><Icon name="whatsapp" />{s.whatsapp}</a>
+    </div>
+  </dl>
+  {withMap && (
+    <div class="map">
+      <iframe title={s.mapTitle} src={clinic.mapsEmbed} loading="lazy" referrerpolicy="no-referrer-when-downgrade"></iframe>
+    </div>
+  )}
+</div>
+
+<style>
+  .contact { display: grid; grid-template-columns: 1fr 1.2fr; gap: var(--space-4); align-items: stretch; }
+  .contact.no-map { grid-template-columns: 1fr; }
+  .facts { margin: 0; display: grid; gap: var(--space-3); align-content: start; }
+  dt { font-size: var(--step--1); color: var(--ink-soft); margin-bottom: 0.25rem; }
+  dd { margin: 0; display: grid; gap: 0.25rem; }
+  address { font-style: normal; display: grid; }
+  .big { font-size: var(--step-2); font-weight: 500; color: var(--ink); text-decoration: none; }
+  .big:hover { color: var(--navy); }
+  .actions { display: flex; flex-wrap: wrap; gap: 0.75rem; margin-top: var(--space-1); }
+  .map { min-height: 22rem; border-radius: var(--radius-l); overflow: hidden; background: var(--mist); }
+  .map iframe { width: 100%; height: 100%; min-height: 22rem; border: 0; display: block; }
+  @media (max-width: 52rem) { .contact { grid-template-columns: 1fr; } }
+</style>

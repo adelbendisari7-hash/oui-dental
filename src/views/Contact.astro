@@ -1,0 +1,24 @@
+---
+import Base from '../layouts/Base.astro';
+import PageHead from '../components/PageHead.astro';
+import ContactBlock from '../components/ContactBlock.astro';
+import { type Lang } from '../i18n/ui';
+
+interface Props { lang: Lang }
+const { lang } = Astro.props;
+const fr = lang === 'fr';
+const title = fr ? 'Contact et accès' : 'الاتصال والوصول';
+const lede = fr
+  ? 'Le cabinet se trouve à la Résidence Hasnaoui, à Oran. Appelez-nous ou écrivez-nous sur WhatsApp.'
+  : 'تقع العيادة في إقامة حسناوي بوهران. اتصلوا بنا أو راسلونا عبر واتساب.';
+const description = fr
+  ? 'Contacter Oui Dental à Oran : Îlot 81, bloc E, Résidence Hasnaoui. Téléphone 0558 11 87 58, WhatsApp, e-mail ouidental@gmail.com.'
+  : 'الاتصال بـ Oui Dental في وهران: إقامة حسناوي. الهاتف 0558 11 87 58، واتساب، البريد ouidental@gmail.com.';
+---
+<Base lang={lang} path="/contact" title={title} description={description}>
+  <PageHead lang={lang} title={title} lede={lede} />
+  <section class="wrap pad">
+    <ContactBlock lang={lang} />
+  </section>
+</Base>
+<style>.pad { padding-bottom: var(--space-5); }</style>

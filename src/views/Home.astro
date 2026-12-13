@@ -1,0 +1,184 @@
+---
+import { Image } from 'astro:assets';
+import Base from '../layouts/Base.astro';
+import Icon from '../components/Icon.astro';
+import CaseFigure from '../components/CaseFigure.astro';
+import ServiceIndex from '../components/ServiceIndex.astro';
+import Steps from '../components/Steps.astro';
+import ContactBlock from '../components/ContactBlock.astro';
+import { t, href, type Lang } from '../i18n/ui';
+import { clinic } from '../config';
+import { cases } from '../data/cases';
+import { team } from '../data/team';
+import { firstVisit } from '../data/pages';
+import reception from '../assets/photos/accueil-cabinet.jpg';
+
+interface Props { lang: Lang }
+const { lang } = Astro.props;
+const s = t(lang);
+const fr = lang === 'fr';
+const byId = (id: string) => cases.find((c) => c.id === id)!;
+
+const c = fr
+  ? {
+      title: 'Oui Dental, centre dentaire spécialisé à Oran',
+      description: 'Implants, orthodontie, soins des gencives et esthétique du sourire à Oran, Résidence Hasnaoui. Dr Fadia Senoussaoui et son équipe. Rendez-vous par WhatsApp ou au 0558 11 87 58.',
+      h1: 'Centre dentaire spécialisé à Oran',
+      lede: 'Implants, orthodontie, soins des gencives et esthétique du sourire, à la Résidence Hasnaoui. Le Dr Fadia Senoussaoui et ses confrères vous reçoivent sur rendez-vous.',
+      servicesTitle: 'Ce que nous soignons',
+      servicesText: 'Chaque soin est suivi par le praticien qui s’y consacre au cabinet.',
+      casesTitle: 'Des cas traités au cabinet',
+      teamTitle: 'L’équipe',
+      teamText: 'Une équipe de praticiens, chacun dans sa spécialité, sous le même toit.',
+      cabinetTitle: 'Un cabinet clair, des règles d’hygiène strictes',
+      cabinetText: 'Le cabinet vous accueille à la Résidence Hasnaoui. Entre chaque patient, le fauteuil et les surfaces sont désinfectés et les instruments stérilisés.',
+      cabinetLink: 'Découvrir le cabinet',
+      receptionAlt: 'Le Dr Fadia Senoussaoui à l’accueil du cabinet Oui Dental, devant le comptoir blanc portant le logo de la clinique',
+      visitTitle: 'Votre première visite',
+      visitLink: 'Tout savoir sur la première visite',
+      contactTitle: 'Venir au cabinet',
+    }
+  : {
+      title: 'Oui Dental، مركز متخصص في طب الأسنان بوهران',
+      description: 'زراعة الأسنان، التقويم، علاج اللثة وتجميل الابتسامة في وهران، إقامة حسناوي. الدكتورة فادية سنوساوي وفريقها. احجزوا عبر واتساب أو على الرقم 0558 11 87 58.',
+      h1: 'مركز متخصص في طب الأسنان بوهران',
+      lede: 'زراعة الأسنان، التقويم، علاج اللثة وتجميل الابتسامة، في إقامة حسناوي. تستقبلكم الدكتورة فادية سنوساوي وزملاؤها بموعد مسبق.',
+      servicesTitle: 'ما نعالجه',
+      servicesText: 'يتابع كل علاج الطبيبُ المتخصص فيه داخل العيادة.',
+      casesTitle: 'حالات عولجت في العيادة',
+      teamTitle: 'الفريق',
+      teamText: 'فريق من الأطباء، كلٌّ في تخصصه، تحت سقف واحد.',
+      cabinetTitle: 'عيادة مريحة وقواعد نظافة صارمة',
+      cabinetText: 'تستقبلكم العيادة في إقامة حسناوي. بين كل مريض وآخر، يُطهَّر الكرسي والأسطح وتُعقَّم الأدوات.',
+      cabinetLink: 'اكتشفوا العيادة',
+      receptionAlt: 'الدكتورة فادية سنوساوي في استقبال عيادة Oui Dental أمام المكتب الأبيض الذي يحمل شعار العيادة',
+      visitTitle: 'زيارتكم الأولى',
+      visitLink: 'كل ما يخص الزيارة الأولى',
+      contactTitle: 'الوصول إلى العيادة',
+    };
+---
+<Base lang={lang} path="/" title={c.title} description={c.description}>
+  <section class="hero wrap">
+    <div class="hero-text">
+      <h1>{c.h1}</h1>
+      <p class="lede">{c.lede}</p>
+      <div class="hero-actions">
+        <a class="btn" href={href(lang, '/rendez-vous')}><Icon name="calendar" />{s.book}</a>
+        <a class="btn btn--quiet" href={`tel:${clinic.phone.tel}`}><Icon name="phone" /><span>{s.call} <span dir="ltr">{clinic.phone.display}</span></span></a>
+      </div>
+      <p class="urgent">
+        <strong>{s.emergency.title}</strong> {s.emergency.text}{' '}
+        <a href={href(lang, '/soins/urgences')}>{fr ? 'Que faire en attendant' : 'ماذا تفعلون في الانتظار'}</a>
+      </p>
+    </div>
+    <div class="hero-case">
+      <CaseFigure lang={lang} item={byId('implants-sourire')} intro eager sizes="(max-width: 60rem) 100vw, 38rem" />
+      <p class="hint" aria-hidden="true">{s.dragHint}</p>
+    </div>
+  </section>
+
+  <section class="section" id="soins">
+    <div class="wrap">
+      <div class="section-head">
+        <h2>{c.servicesTitle}</h2>
+        <p>{c.servicesText}</p>
+      </div>
+      <ServiceIndex lang={lang} />
+    </div>
+  </section>
+
+  <section class="section section--mist">
+    <div class="wrap">
+      <div class="section-head">
+        <h2>{c.casesTitle}</h2>
+        <p>{s.caseNote}</p>
+      </div>
+      <div class="cases">
+        <div class="case-tall"><CaseFigure lang={lang} item={byId('sourire-gingival')} sizes="(max-width: 52rem) 100vw, 26rem" /></div>
+        <CaseFigure lang={lang} item={byId('greffe-gencive')} sizes="(max-width: 52rem) 100vw, 40rem" />
+        <CaseFigure lang={lang} item={byId('composite-molaire')} sizes="(max-width: 52rem) 100vw, 40rem" />
+      </div>
+      <p class="more"><a class="btn btn--quiet" href={href(lang, '/sourires')}>{s.seeAllCases}</a></p>
+    </div>
+  </section>
+
+  <section class="section">
+    <div class="wrap team">
+      <div class="section-head">
+        <h2>{c.teamTitle}</h2>
+        <p>{c.teamText}</p>
+      </div>
+      <ul class="people">
+        {team.map((m) => (
+          <li>
+            <h3>{m.name}</h3>
+            <p class="role">{m.role[lang]}</p>
+            <p>{m.focus[lang]}</p>
+          </li>
+        ))}
+      </ul>
+      <p class="more"><a href={href(lang, '/equipe')}>{fr ? 'Voir l’équipe' : 'تعرفوا على الفريق'}</a></p>
+    </div>
+  </section>
+
+  <section class="section section--mint">
+    <div class="wrap split">
+      <Image class="photo" src={reception} alt={c.receptionAlt} widths={[480, 960]} sizes="(max-width: 52rem) 100vw, 34rem" />
+      <div class="split-text">
+        <h2>{c.cabinetTitle}</h2>
+        <p>{c.cabinetText}</p>
+        <p><a href={href(lang, '/cabinet')}>{c.cabinetLink}</a></p>
+      </div>
+    </div>
+  </section>
+
+  <section class="section">
+    <div class="wrap">
+      <div class="section-head"><h2>{c.visitTitle}</h2></div>
+      <Steps steps={firstVisit[lang].steps} />
+      <p class="more"><a href={href(lang, '/premiere-visite')}>{c.visitLink}</a></p>
+    </div>
+  </section>
+
+  <section class="section section--mist" id="contact">
+    <div class="wrap">
+      <div class="section-head"><h2>{c.contactTitle}</h2></div>
+      <ContactBlock lang={lang} />
+    </div>
+  </section>
+</Base>
+
+<style>
+  .hero {
+    display: grid; grid-template-columns: 1fr 1.05fr; gap: var(--space-4) clamp(2rem, 5vw, 5rem); align-items: center;
+    padding-block: clamp(2rem, 1rem + 4vw, 5rem) clamp(1rem, 2vw, 2rem);
+  }
+  .hero-text { display: grid; gap: var(--space-3); }
+  .hero-actions { display: flex; flex-wrap: wrap; gap: 0.75rem; }
+  .urgent { font-size: var(--step--1); color: var(--ink-soft); padding-inline-start: 1rem; border-inline-start: 2px solid var(--smile); max-width: 34rem; }
+  .urgent strong { color: var(--ink); font-weight: 500; }
+  .hint { margin-top: 0.5rem; font-size: var(--step--1); color: var(--ink-soft); }
+
+  .cases { display: grid; grid-template-columns: minmax(0, 0.8fr) minmax(0, 1.2fr); gap: var(--space-4) clamp(1.5rem, 4vw, 4rem); align-items: start; }
+  .case-tall { grid-row: span 2; }
+  .more { margin-top: var(--space-4); }
+
+  .people { list-style: none; margin: 0; padding: 0; display: grid; grid-template-columns: repeat(auto-fit, minmax(15rem, 1fr)); gap: var(--space-3) var(--space-4); }
+  .people li { display: grid; gap: 0.25rem; align-content: start; padding-top: var(--space-2); border-top: 1px solid var(--line); }
+  .people h3 { font-size: var(--step-0); font-weight: 500; letter-spacing: 0; }
+  .role { color: var(--navy); font-weight: 500; }
+  .people p:last-child { color: var(--ink-soft); }
+
+  .split { display: grid; grid-template-columns: 1.1fr 1fr; gap: var(--space-4); align-items: center; }
+  .split :global(.photo) { width: 100%; border-radius: var(--radius-l); aspect-ratio: 4 / 3; object-fit: cover; object-position: 55% 40%; }
+  .split-text { display: grid; gap: var(--space-2); max-width: 30rem; }
+
+  @media (max-width: 60rem) {
+    .hero { grid-template-columns: 1fr; }
+  }
+  @media (max-width: 52rem) {
+    .cases { grid-template-columns: 1fr; }
+    .case-tall { grid-row: auto; max-width: 26rem; }
+    .split { grid-template-columns: 1fr; }
+  }
+</style>

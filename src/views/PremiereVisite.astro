@@ -1,0 +1,40 @@
+---
+import Base from '../layouts/Base.astro';
+import PageHead from '../components/PageHead.astro';
+import Steps from '../components/Steps.astro';
+import Icon from '../components/Icon.astro';
+import { t, href, type Lang } from '../i18n/ui';
+import { firstVisit } from '../data/pages';
+
+interface Props { lang: Lang }
+const { lang } = Astro.props;
+const s = t(lang);
+const c = firstVisit[lang];
+---
+<Base lang={lang} path="/premiere-visite" title={c.title} description={c.meta}>
+  <PageHead lang={lang} title={c.title} lede={c.lede} />
+  <section class="wrap">
+    <Steps steps={c.steps} />
+  </section>
+  <section class="section">
+    <div class="wrap bring">
+      <h2>{c.bringTitle}</h2>
+      <ul>{c.bring.map((b) => <li>{b}</li>)}</ul>
+    </div>
+  </section>
+  <section class="section section--mint">
+    <div class="wrap cta">
+      <h2>{s.book}</h2>
+      <a class="btn" href={href(lang, '/rendez-vous')}><Icon name="calendar" />{s.book}</a>
+    </div>
+  </section>
+</Base>
+
+<style>
+  .bring { display: grid; grid-template-columns: 1fr 2fr; gap: var(--space-4); }
+  ul { margin: 0; padding: 0; list-style: none; display: grid; gap: 1rem; }
+  li { position: relative; padding-inline-start: 1.5rem; }
+  li::before { content: ''; position: absolute; inset-inline-start: 0; top: 0.65em; width: 0.5rem; height: 0.5rem; border-radius: 50%; background: var(--smile); }
+  .cta { display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: var(--space-3); }
+  @media (max-width: 52rem) { .bring { grid-template-columns: 1fr; gap: var(--space-3); } }
+</style>

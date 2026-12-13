@@ -1,0 +1,223 @@
+---
+/**
+ * Demande de rendez-vous en 3 étapes. Rien n'est enregistré sur le site :
+ * le message part dans WhatsApp, pré-rempli, et la clinique confirme le créneau.
+ */
+import Icon from './Icon.astro';
+import { t, type Lang } from '../i18n/ui';
+import { clinic } from '../config';
+import { services } from '../data/services';
+
+interface Props { lang: Lang }
+const { lang } = Astro.props;
+const s = t(lang);
+const fr = lang === 'fr';
+
+const reasons = [
+  { value: 'consultation', label: fr ? 'Consultation ou bilan' : 'استشارة أو فحص' },
+  ...services.filter((sv) => !sv.urgent).map((sv) => ({ value: sv.slug, label: sv[lang].name })),
+  { value: 'urgences', label: fr ? 'Urgence' : 'حالة مستعجلة' },
+];
+const moments = [
+  { value: 'matin', label: fr ? 'Matin' : 'صباحًا' },
+  { value: 'apres-midi', label: fr ? 'Après-midi' : 'مساءً' },
+  { value: 'indifferent', label: fr ? 'Peu importe' : 'لا يهم' },
+];
+const L = fr
+  ? {
+      step1: 'Pour quel soin ?', step2: 'Quand souhaitez-vous venir ?', step3: 'Vos coordonnées',
+      date: 'Jour souhaité', dateHelp: 'Facultatif. La clinique vous propose le créneau le plus proche.',
+      moment: 'Moment de la journée', name: 'Nom et prénom', phone: 'Numéro de téléphone',
+      phoneHelp: 'Pour que la clinique puisse vous rappeler', message: 'Précisions', optional: 'facultatif',
+      messagePh: 'Ex. : douleur en bas à droite depuis deux jours',
+      submit: 'Envoyer la demande sur WhatsApp',
+      privacy: 'Vos informations ne sont pas enregistrées sur ce site. Elles partent directement dans WhatsApp, vers la clinique.',
+      errReason: 'Choisissez le soin concerné', errName: 'Indiquez votre nom', errPhone: 'Indiquez un numéro algérien, par exemple 0555 12 34 56',
+      sent: 'WhatsApp s’ouvre avec votre demande. Envoyez le message : la clinique vous confirme le créneau.',
+      fallback: 'WhatsApp ne s’ouvre pas ? Appelez le',
+      msgHello: 'Bonjour Oui Dental, je souhaite prendre rendez-vous.',
+      msgReason: 'Soin', msgDay: 'Jour souhaité', msgMoment: 'Moment', msgName: 'Nom', msgPhone: 'Téléphone', msgNote: 'Précisions',
+    }
+  : {
+      step1: 'لأي علاج؟', step2: 'متى تفضلون المجيء؟', step3: 'معلوماتكم',
+      date: 'اليوم المفضل', dateHelp: 'اختياري. تقترح عليكم العيادة أقرب موعد متاح.',
+      moment: 'الفترة', name: 'الاسم واللقب', phone: 'رقم الهاتف',
+      phoneHelp: 'حتى تتمكن العيادة من الاتصال بكم', message: 'تفاصيل', optional: 'اختياري',
+      messagePh: 'مثال: ألم في الأسفل على اليمين منذ يومين',
+      submit: 'إرسال الطلب عبر واتساب',
+      privacy: 'لا تُحفظ معلوماتكم على هذا الموقع. تُرسل مباشرة عبر واتساب إلى العيادة.',
+      errReason: 'اختاروا العلاج المطلوب', errName: 'اكتبوا اسمكم', errPhone: 'اكتبوا رقمًا جزائريًا، مثلًا 0555 12 34 56',
+      sent: 'يُفتح واتساب مع طلبكم. أرسلوا الرسالة وستؤكد لكم العيادة الموعد.',
+      fallback: 'لم يُفتح واتساب؟ اتصلوا بالرقم',
+      msgHello: 'السلام عليكم Oui Dental، أود حجز موعد.',
+      msgReason: 'العلاج', msgDay: 'اليوم المفضل', msgMoment: 'الفترة', msgName: 'الاسم', msgPhone: 'الهاتف', msgNote: 'تفاصيل',
+    };
+---
+<form class="booking" novalidate data-booking data-wa={clinic.whatsapp} data-l={JSON.stringify(L)}>
+  <fieldset>
+    <legend><span class="n">1</span>{L.step1}</legend>
+    <div class="chips" role="radiogroup">
+      {reasons.map((r) => (
+        <label class="chip"><input type="radio" name="reason" value={r.value} data-label={r.label} required /><span>{r.label}</span></label>
+      ))}
+    </div>
+    <p class="error" id="err-reason" hidden>{L.errReason}</p>
+  </fieldset>
+
+  <fieldset>
+    <legend><span class="n">2</span>{L.step2}</legend>
+    <div class="row">
+      <div class="field">
+        <label for="bk-date">{L.date}</label>
+        <input id="bk-date" name="date" type="date" aria-describedby="bk-date-help" />
+        <p class="help" id="bk-date-help">{L.dateHelp}</p>
+      </div>
+      <div class="field">
+        <span class="label" id="bk-moment">{L.moment}</span>
+        <div class="segmented" role="radiogroup" aria-labelledby="bk-moment">
+          {moments.map((m, i) => (
+            <label><input type="radio" name="moment" value={m.value} data-label={m.label} checked={i === 2} /><span>{m.label}</span></label>
+          ))}
+        </div>
+      </div>
+    </div>
+  </fieldset>
+
+  <fieldset>
+    <legend><span class="n">3</span>{L.step3}</legend>
+    <div class="row">
+      <div class="field">
+        <label for="bk-name">{L.name}</label>
+        <input id="bk-name" name="name" type="text" autocomplete="name" required aria-describedby="err-name" />
+        <p class="error" id="err-name" hidden>{L.errName}</p>
+      </div>
+      <div class="field">
+        <label for="bk-phone">{L.phone}</label>
+        <input id="bk-phone" name="phone" type="tel" inputmode="tel" autocomplete="tel" dir="ltr" placeholder="0555 12 34 56" required aria-describedby="bk-phone-help err-phone" />
+        <p class="help" id="bk-phone-help">{L.phoneHelp}</p>
+        <p class="error" id="err-phone" hidden>{L.errPhone}</p>
+      </div>
+    </div>
+    <div class="field">
+      <label for="bk-note">{L.message} <span class="opt">({L.optional})</span></label>
+      <textarea id="bk-note" name="note" rows="3" placeholder={L.messagePh}></textarea>
+    </div>
+  </fieldset>
+
+  <div class="submit">
+    <button class="btn" type="submit"><Icon name="whatsapp" />{L.submit}</button>
+    <p class="privacy">{L.privacy}</p>
+    <div class="status" role="status" aria-live="polite" hidden data-status>
+      <p>{L.sent}</p>
+      <p>{L.fallback} <a href={`tel:${clinic.phone.tel}`} dir="ltr">{clinic.phone.display}</a>.</p>
+    </div>
+  </div>
+</form>
+
+<style>
+  .booking { display: grid; gap: var(--space-4); max-width: 46rem; }
+  fieldset { border: 0; margin: 0; padding: 0; display: grid; gap: var(--space-2); }
+  legend { display: flex; align-items: center; gap: 0.75rem; font-size: var(--step-1); font-weight: 500; margin-bottom: var(--space-2); padding: 0; }
+  .n {
+    display: inline-grid; place-items: center; width: 2rem; height: 2rem; flex: none;
+    border-radius: 50%; background: var(--navy); color: var(--white); font-size: var(--step--1); font-weight: 500;
+  }
+  .chips { display: flex; flex-wrap: wrap; gap: 0.5rem; }
+  .chip input, .segmented input { position: absolute; opacity: 0; pointer-events: none; }
+  .chip span {
+    display: inline-flex; align-items: center; min-height: 2.75rem; padding: 0.5rem 1rem;
+    border: 1.5px solid var(--line); border-radius: 999px; background: var(--white);
+    cursor: pointer; transition: transform 100ms var(--ease-out), border-color 140ms ease, background-color 140ms ease;
+    -webkit-tap-highlight-color: transparent;
+  }
+  .chip span:active { transform: scale(0.97); }
+  .chip input:checked + span { border-color: var(--navy); background: var(--navy); color: var(--white); }
+  .chip input:focus-visible + span, .segmented input:focus-visible + span { outline: 3px solid var(--navy); outline-offset: 2px; }
+
+  .row { display: grid; grid-template-columns: 1fr 1fr; gap: var(--space-3); }
+  .field { display: grid; gap: 0.25rem; align-content: start; }
+  label, .label { font-weight: 500; }
+  .opt { color: var(--ink-soft); font-weight: 400; }
+  input[type='text'], input[type='tel'], input[type='date'], textarea {
+    font: inherit; color: var(--ink); width: 100%;
+    min-height: 3rem; padding: 0.75rem 1rem;
+    border: 1.5px solid var(--line); border-radius: var(--radius-s); background: var(--white);
+  }
+  textarea { resize: vertical; min-height: 6rem; }
+  input:focus-visible, textarea:focus-visible { outline: none; border-color: var(--navy); box-shadow: 0 0 0 3px rgb(44 81 127 / 0.22); }
+  input[aria-invalid='true'] { border-color: #b3261e; }
+  .help { font-size: var(--step--1); color: var(--ink-soft); }
+  .error { font-size: var(--step--1); color: #b3261e; font-weight: 500; }
+
+  .segmented { display: flex; padding: 0.25rem; gap: 0.25rem; background: var(--mist); border-radius: calc(var(--radius-s) + 0.25rem); }
+  .segmented label { flex: 1; position: relative; }
+  .segmented span {
+    display: grid; place-items: center; min-height: 2.5rem; padding: 0.25rem 0.5rem; border-radius: var(--radius-s);
+    cursor: pointer; font-weight: 400; text-align: center; transition: background-color 160ms ease, box-shadow 160ms ease;
+  }
+  .segmented input:checked + span { background: var(--white); box-shadow: 0 1px 3px rgb(20 35 58 / 0.15); font-weight: 500; }
+
+  .submit { display: grid; gap: 0.75rem; justify-items: start; }
+  .privacy { font-size: var(--step--1); color: var(--ink-soft); max-width: 34rem; }
+  .status { padding: var(--space-2); border-radius: var(--radius-m); background: var(--mint); display: grid; gap: 0.25rem; }
+
+  @media (max-width: 40rem) {
+    .row { grid-template-columns: 1fr; }
+    .submit .btn { width: 100%; }
+  }
+</style>
+
+<script>
+  const form = document.querySelector<HTMLFormElement>('[data-booking]');
+  if (form) {
+    const L = JSON.parse(form.dataset.l!);
+    const wa = form.dataset.wa!;
+    const status = form.querySelector<HTMLElement>('[data-status]')!;
+    const phoneOk = (v: string) => /^(?:\+?213|0)\s*[5-7](?:[\s.-]*\d){8}$/.test(v.trim());
+
+    // Soin présélectionné depuis une page soin (?soin=implants)
+    const pre = new URLSearchParams(location.search).get('soin');
+    if (pre) {
+      const r = form.querySelector<HTMLInputElement>(`input[name="reason"][value="${CSS.escape(pre)}"]`);
+      if (r) r.checked = true;
+    }
+    // Pas de date passée
+    const d = form.querySelector<HTMLInputElement>('#bk-date')!;
+    const today = new Date(); today.setMinutes(today.getMinutes() - today.getTimezoneOffset());
+    d.min = today.toISOString().slice(0, 10);
+
+    const show = (id: string, on: boolean, input?: HTMLElement | null) => {
+      form.querySelector<HTMLElement>('#' + id)!.hidden = !on;
+      input?.setAttribute('aria-invalid', String(on));
+    };
+    const name = form.querySelector<HTMLInputElement>('#bk-name')!;
+    const phone = form.querySelector<HTMLInputElement>('#bk-phone')!;
+    // Validation au fil de la saisie, une fois le champ quitté (pas au premier caractère)
+    name.addEventListener('blur', () => show('err-name', !name.value.trim(), name));
+    phone.addEventListener('blur', () => phone.value && show('err-phone', !phoneOk(phone.value), phone));
+    name.addEventListener('input', () => name.getAttribute('aria-invalid') === 'true' && show('err-name', !name.value.trim(), name));
+    phone.addEventListener('input', () => phone.getAttribute('aria-invalid') === 'true' && show('err-phone', !phoneOk(phone.value), phone));
+    form.addEventListener('change', (e) => { if ((e.target as HTMLInputElement).name === 'reason') show('err-reason', false); });
+
+    form.addEventListener('submit', (e) => {
+      e.preventDefault();
+      const reason = form.querySelector<HTMLInputElement>('input[name="reason"]:checked');
+      const moment = form.querySelector<HTMLInputElement>('input[name="moment"]:checked');
+      const okReason = !!reason, okName = !!name.value.trim(), okPhone = phoneOk(phone.value);
+      show('err-reason', !okReason); show('err-name', !okName, name); show('err-phone', !okPhone, phone);
+      if (!okReason) { form.querySelector<HTMLInputElement>('input[name="reason"]')!.focus(); return; }
+      if (!okName) { name.focus(); return; }
+      if (!okPhone) { phone.focus(); return; }
+
+      const date = d.value ? new Date(d.value + 'T12:00').toLocaleDateString(document.documentElement.lang === 'ar' ? 'ar-DZ' : 'fr-DZ', { weekday: 'long', day: 'numeric', month: 'long' }) : '';
+      const note = form.querySelector<HTMLTextAreaElement>('#bk-note')!.value.trim();
+      const lines = [L.msgHello, '', `${L.msgReason} : ${reason!.dataset.label}`];
+      if (date) lines.push(`${L.msgDay} : ${date}`);
+      lines.push(`${L.msgMoment} : ${moment!.dataset.label}`, `${L.msgName} : ${name.value.trim()}`, `${L.msgPhone} : ${phone.value.trim()}`);
+      if (note) lines.push(`${L.msgNote} : ${note}`);
+      const text = lines.join('\n');
+      status.hidden = false;
+      window.open(`https://wa.me/${wa}?text=${encodeURIComponent(text)}`, '_blank', 'noopener');
+    });
+  }
+</script>

@@ -1,0 +1,142 @@
+---
+import Base from '../layouts/Base.astro';
+import PageHead from '../components/PageHead.astro';
+import Icon from '../components/Icon.astro';
+import Steps from '../components/Steps.astro';
+import CaseFigure from '../components/CaseFigure.astro';
+import { t, href, type Lang } from '../i18n/ui';
+import { clinic, whatsappLink } from '../config';
+import type { Service } from '../data/services';
+import { memberById } from '../data/team';
+import { casesFor } from '../data/cases';
+
+interface Props { lang: Lang; service: Service }
+const { lang, service } = Astro.props;
+const s = t(lang);
+const fr = lang === 'fr';
+const c = service[lang];
+const docs = service.practitioners.map(memberById).filter(Boolean);
+const related = casesFor(service.slug);
+const path = `/soins/${service.slug}`;
+const waText = fr ? `Bonjour, je souhaite un rendez-vous pour : ${c.name}.` : `السلام عليكم، أود حجز موعد لـ: ${c.name}.`;
+
+const schema = [
+  {
+    '@context': 'https://schema.org',
+    '@type': 'FAQPage',
+    mainEntity: c.faq.map((f) => ({ '@type': 'Question', name: f.q, acceptedAnswer: { '@type': 'Answer', text: f.a } })),
+  },
+  {
+    '@context': 'https://schema.org',
+    '@type': 'BreadcrumbList',
+    itemListElement: [
+      { '@type': 'ListItem', position: 1, name: fr ? 'Accueil' : 'الرئيسية', item: new URL(href(lang, '/'), Astro.site).href },
+      { '@type': 'ListItem', position: 2, name: s.nav.soins, item: new URL(href(lang, '/soins'), Astro.site).href },
+      { '@type': 'ListItem', position: 3, name: c.name, item: new URL(href(lang, path), Astro.site).href },
+    ],
+  },
+];
+---
+<Base lang={lang} path={path} title={c.title} description={c.meta} schema={schema}>
+  <PageHead lang={lang} title={c.title} lede={c.intro} crumbs={[{ label: s.nav.soins, path: '/soins' }]}>
+    <div class="actions">
+      {service.urgent ? (
+        <a class="btn" href={`tel:${clinic.phone.tel}`}><Icon name="phone" /><span>{s.call} <span dir="ltr">{clinic.phone.display}</span></span></a>
+      ) : (
+        <a class="btn" href={`${href(lang, '/rendez-vous')}?soin=${service.slug}`}><Icon name="calendar" />{s.book}</a>
+      )}
+      <a class="btn btn--quiet" href={whatsappLink(waText)} rel="noopener" target="_blank"><Icon name="whatsapp" />{s.whatsapp}</a>
+    </div>
+    {docs.length > 0 && (
+      <p class="docs">{docs.length > 1 ? s.practitioners : s.practitioner} : {docs.map((d, i) => <>{i > 0 && (fr ? ', ' : '، ')}<a href={`${href(lang, '/equipe')}#${d!.id}`}>{d!.name}</a></>)}</p>
+    )}
+  </PageHead>
+
+  <section class="section section--mist">
+    <div class="wrap two">
+      <h2>{s.forWho}</h2>
+      <ul class="for">
+        {c.forWho.map((x) => <li>{x}</li>)}
+      </ul>
+    </div>
+  </section>
+
+  <section class="section">
+    <div class="wrap">
+      <div class="section-head"><h2>{service.urgent ? (fr ? 'Que faire' : 'ماذا تفعلون') : s.howItGoes}</h2></div>
+      <Steps steps={c.steps} numbered={!service.urgent} />
+    </div>
+  </section>
+
+  {related.length > 0 && (
+    <section class="section section--mist">
+      <div class="wrap">
+        <div class="section-head">
+          <h2>{s.relatedCases}</h2>
+          <p>{s.caseNote}</p>
+        </div>
+        <div class="cases">
+          {related.map((r) => <CaseFigure lang={lang} item={r} showService={false} />)}
+        </div>
+      </div>
+    </section>
+  )}
+
+  <section class="section">
+    <div class="wrap two">
+      <h2>{s.questions}</h2>
+      <div class="faq">
+        {c.faq.map((f) => (
+          <details>
+            <summary>{f.q}</summary>
+            <p>{f.a}</p>
+          </details>
+        ))}
+      </div>
+    </div>
+  </section>
+
+  <section class="section section--mint">
+    <div class="wrap cta">
+      <h2>{service.urgent ? s.emergency.title : (fr ? 'Parlons de votre cas' : 'لنتحدث عن حالتكم')}</h2>
+      {!service.urgent && <p class="cta-text">{fr ? 'Le premier rendez-vous sert à examiner, expliquer les options et leur coût. Vous décidez ensuite.' : 'يُخصص الموعد الأول للفحص وشرح الخيارات وتكلفتها، ثم تقررون.'}</p>}
+      <div class="actions">
+        {service.urgent ? (
+          <a class="btn" href={`tel:${clinic.phone.tel}`}><Icon name="phone" /><span>{s.call} <span dir="ltr">{clinic.phone.display}</span></span></a>
+        ) : (
+          <a class="btn" href={`${href(lang, '/rendez-vous')}?soin=${service.slug}`}><Icon name="calendar" />{s.book}</a>
+        )}
+        <a class="btn btn--quiet" href={href(lang, '/soins')}>{s.allServices}</a>
+      </div>
+    </div>
+  </section>
+</Base>
+
+<style>
+  .actions { display: flex; flex-wrap: wrap; gap: 0.75rem; margin-top: var(--space-1); }
+  .docs { color: var(--ink-soft); font-size: var(--step--1); }
+  .two { display: grid; grid-template-columns: 1fr 2fr; gap: var(--space-4); align-items: start; }
+  .for { list-style: none; margin: 0; padding: 0; display: grid; gap: 1rem; }
+  .for li { position: relative; padding-inline-start: 1.5rem; }
+  .for li::before { content: ''; position: absolute; inset-inline-start: 0; top: 0.65em; width: 0.5rem; height: 0.5rem; border-radius: 50%; background: var(--smile); }
+  .cases { display: grid; grid-template-columns: repeat(auto-fill, minmax(min(100%, 17rem), 30rem)); gap: var(--space-4); align-items: start; }
+  .faq { border-top: 1px solid var(--line); }
+  details { border-bottom: 1px solid var(--line); }
+  summary {
+    list-style: none; cursor: pointer; padding: 1rem 2rem 1rem 0; position: relative;
+    font-weight: 500; font-size: var(--step-0);
+  }
+  [dir='rtl'] summary { padding: 1rem 0 1rem 2rem; }
+  summary::-webkit-details-marker { display: none; }
+  summary::after {
+    content: ''; position: absolute; inset-inline-end: 0.25rem; top: 50%; width: 0.5rem; height: 0.5rem; margin-top: -0.4rem;
+    border-right: 1.5px solid var(--navy); border-bottom: 1.5px solid var(--navy); transform: rotate(45deg);
+    transition: transform 240ms var(--ease-out);
+  }
+  details[open] summary::after { transform: rotate(-135deg); margin-top: -0.1rem; }
+  details p { padding-bottom: 1.25rem; color: var(--ink-soft); max-width: 40em; }
+  .cta { display: grid; gap: var(--space-3); justify-items: start; }
+  .cta h2 { max-width: 22em; }
+  .cta-text { color: var(--ink-soft); max-width: 36em; margin-top: calc(var(--space-2) * -1); }
+  @media (max-width: 52rem) { .two { grid-template-columns: 1fr; gap: var(--space-3); } }
+</style>

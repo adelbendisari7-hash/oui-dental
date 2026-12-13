@@ -1,0 +1,25 @@
+---
+import Base from '../layouts/Base.astro';
+import PageHead from '../components/PageHead.astro';
+import ServiceIndex from '../components/ServiceIndex.astro';
+import { t, type Lang } from '../i18n/ui';
+
+interface Props { lang: Lang }
+const { lang } = Astro.props;
+const s = t(lang);
+const fr = lang === 'fr';
+const title = fr ? 'Nos soins' : 'علاجاتنا';
+const lede = fr
+  ? 'De la carie à l’implant, chaque soin est suivi au cabinet par le praticien qui s’y consacre.'
+  : 'من التسوس إلى الزرعة، يتابع كل علاج داخل العيادة الطبيبُ المتخصص فيه.';
+const description = fr
+  ? 'Soins dentaires à Oran : implants, orthodontie, gencives, esthétique du sourire, prothèses, caries et urgences. Cabinet Oui Dental, Résidence Hasnaoui.'
+  : 'علاج الأسنان في وهران: الزرعات، التقويم، اللثة، تجميل الابتسامة، التركيبات، التسوس والطوارئ. عيادة Oui Dental، إقامة حسناوي.';
+---
+<Base lang={lang} path="/soins" title={title} description={description}>
+  <PageHead lang={lang} title={title} lede={lede} crumbs={[]} />
+  <section class="wrap pad">
+    <ServiceIndex lang={lang} headingLevel="h2" />
+  </section>
+</Base>
+<style>.pad { padding-bottom: var(--space-5); }</style>
