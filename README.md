@@ -49,7 +49,7 @@ Ces points sont marqués `TODO` dans le code.
 
 ## Choix techniques
 
-- **Réservation** : page Google Agenda intégrée (`bookingUrl` dans `src/config.ts`). Les coordonnées des patients sont enregistrées dans l'agenda Google (loi 18-07 à vérifier avec la clinique). La page doit appartenir au compte de la clinique.
+- **Réservation** : formulaire du site relié à un script Google (`google-apps-script/Code.gs`, adresse `bookingApi` dans `src/config.ts`). Il lit les créneaux libres et inscrit les rendez-vous dans l'agenda « Oui Dental - Rendez-vous » ; un événement « toute la journée » ferme un jour. Après modification du script : Déployer > Gérer les déploiements > Nouvelle version. Loi 18-07 à vérifier avec la clinique.
 - **Aucun prix affiché** : la réglementation algérienne encadre la publicité médicale (décret 92-276). À ajouter seulement si la clinique le valide.
 - **Police** : Readex Pro, une seule famille pour le latin et l'arabe, servie depuis le site (pas de Google Fonts).
 - **Curseur avant/après** (`src/components/BeforeAfter.astro`) : glisser au doigt, élan, bords élastiques, clavier (flèches, Début, Fin), respect de « réduire les animations ».
