@@ -2,6 +2,7 @@
 import { Image } from 'astro:assets';
 import Base from '../layouts/Base.astro';
 import Intro from '../components/Intro.astro';
+import GoogleBadge from '../components/GoogleBadge.astro';
 import Icon from '../components/Icon.astro';
 import CaseFigure from '../components/CaseFigure.astro';
 import ServiceIndex from '../components/ServiceIndex.astro';
@@ -33,7 +34,6 @@ const c = fr
       servicesText: 'Chaque soin est suivi par le praticien qui s’y consacre au cabinet.',
       casesTitle: 'Des cas traités au cabinet',
       reviewsTitle: 'Ce qu’en disent les patients',
-      ratingLine: `Noté ${String(clinic.rating.value).replace('.', ',')} sur 5 par ${clinic.rating.count} patients sur Google`,
       teamTitle: 'L’équipe',
       teamText: 'Une équipe de praticiens, chacun dans sa spécialité, sous le même toit.',
       cabinetTitle: 'Un cabinet clair, des règles d’hygiène strictes',
@@ -54,7 +54,6 @@ const c = fr
       servicesText: 'يتابع كل علاج الطبيبُ المتخصص فيه داخل العيادة.',
       casesTitle: 'حالات عولجت في العيادة',
       reviewsTitle: 'ماذا يقول المرضى',
-      ratingLine: `تقييم ${clinic.rating.value} من 5 من طرف ${clinic.rating.count} مريضًا على Google`,
       teamTitle: 'الفريق',
       teamText: 'فريق من الأطباء، كلٌّ في تخصصه، تحت سقف واحد.',
       cabinetTitle: 'عيادة مريحة وقواعد نظافة صارمة',
@@ -76,7 +75,7 @@ const c = fr
         <a class="btn" href={href(lang, '/rendez-vous')} data-hero-cta><Icon name="calendar" />{s.book}</a>
         <a class="btn btn--quiet hide-phone" href={`tel:${clinic.phone.tel}`}><Icon name="phone" /><span>{s.call} <span dir="ltr">{clinic.phone.display}</span></span></a>
       </div>
-      <p class="rating"><a href="#avis">{c.ratingLine}</a></p>
+      <GoogleBadge lang={lang} />
       <p class="urgent hide-phone">
         <strong>{s.emergency.title}</strong> {s.emergency.text}{' '}
         <a href={href(lang, '/soins/urgences')}>{fr ? 'Que faire en attendant' : 'ماذا تفعلون في الانتظار'}</a>
@@ -176,8 +175,6 @@ const c = fr
   .hero-actions { display: flex; flex-wrap: wrap; gap: 0.75rem; }
   .urgent { font-size: var(--step--1); color: var(--ink-soft); padding-inline-start: 1rem; border-inline-start: 2px solid var(--smile); max-width: 34rem; }
   .urgent strong { color: var(--ink); font-weight: 500; }
-  .rating { font-size: var(--step--1); margin-top: calc(var(--space-1) * -1); }
-  .rating a { color: var(--ink); }
   .abroad { margin-top: var(--space-2); }
   .hint { margin-top: 0.5rem; font-size: var(--step--1); color: var(--ink-soft); }
 
@@ -202,7 +199,7 @@ const c = fr
     .hero { padding-top: var(--space-3); gap: var(--space-3); }
     .hero-text { gap: var(--space-2); }
     .hero-actions .btn { width: 100%; }
-    .rating { margin-top: 0; text-align: center; }
+    .hero-text :global(.gbadge) { justify-self: stretch; justify-content: center; }
     .hero-case :global(.meta) { display: none; }
     /* Équipe : nom et rôle seulement */
     .people { gap: 0; }

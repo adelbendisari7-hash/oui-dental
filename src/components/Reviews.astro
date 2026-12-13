@@ -2,6 +2,7 @@
 /** Avis Google : la note réelle de la fiche et des extraits d'avis, avec le lien vers tous les avis. */
 import { type Lang } from '../i18n/ui';
 import { clinic } from '../config';
+import Stars from './Stars.astro';
 import type { Review } from '../data/reviews';
 
 interface Props { lang: Lang; items: Review[]; summary?: boolean }
@@ -16,6 +17,7 @@ const L = fr
   {summary && (
     <div class="score">
       <p class="value"><span class="num" dir="ltr">{score}</span> <span class="out">{L.out}</span></p>
+      <p class="row"><Stars value={clinic.rating.value} /></p>
       <p class="count">{L.count}</p>
       <a href={clinic.reviewsUrl} rel="noopener" target="_blank">{L.all}</a>
       {L.note && <p class="note">{L.note}</p>}
@@ -38,6 +40,7 @@ const L = fr
   .value { display: flex; align-items: baseline; gap: 0.5rem; }
   .num { font-size: var(--step-4); font-weight: 500; line-height: 1; letter-spacing: -0.03em; font-variant-numeric: tabular-nums; color: var(--navy); }
   .out { color: var(--ink-soft); }
+  .row { --star: 1.5rem; margin-block: 0.25rem; }
   .count { color: var(--ink); }
   .score a { font-size: var(--step--1); margin-top: 0.5rem; }
   .note { font-size: var(--step--1); color: var(--ink-soft); }
