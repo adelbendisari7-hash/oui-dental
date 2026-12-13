@@ -37,6 +37,8 @@ export const clinic = {
   // Avis Google (fiche relevée le 13/12/2026)
   rating: { value: 4.6, count: 32 },
   reviewsUrl: 'https://www.google.com/maps/place/Oui+Dental/@35.709995,-0.5535422,17z/data=!4m8!3m7!1s0xd7e6339461b6bb3:0xeca066cbabe0f6f5!8m2!3d35.709995!4d-0.5535422!9m1!1b1!16s%2Fg%2F11p0zm2s7p',
+  // Page de réservation Google Agenda (30 min). TODO: la recréer sur le compte Google de la clinique.
+  bookingUrl: 'https://calendar.google.com/calendar/appointments/schedules/AcZssZ38hHj5G4JH0vXwK1phTv9dzwS2MHxj2p_RTnPh-DZ0bSEfDkV9r5yJI-QwIieRRixF9_ttRNW2',
   social: {
     instagram: 'https://www.instagram.com/ouidental_dr_fadia_senoussaoui/',
     facebook: 'https://www.facebook.com/ouidental',

@@ -7,7 +7,7 @@ export const firstVisit = {
     title: 'Votre première visite',
     lede: 'Ce qui se passe lors d’un premier rendez-vous chez Oui Dental, et ce qu’il est utile d’apporter.',
     steps: [
-      { title: 'Prise de rendez-vous', text: 'Par WhatsApp, par téléphone ou via le formulaire du site. La clinique vous confirme le jour et l’heure.' },
+      { title: 'Prise de rendez-vous', text: 'En ligne en choisissant un créneau libre, ou par téléphone.' },
       { title: 'Accueil', text: 'Présentez-vous quelques minutes en avance. On vous pose quelques questions sur votre santé et vos traitements.' },
       { title: 'Examen et explications', text: 'Le praticien examine vos dents et vos gencives, fait une radiographie si besoin, puis vous explique ce qu’il voit.' },
       { title: 'Plan de traitement', text: 'Vous repartez avec les options possibles et leur coût. Vous prenez le temps de décider.' },
@@ -24,7 +24,7 @@ export const firstVisit = {
     title: 'زيارتكم الأولى',
     lede: 'ما يحدث خلال أول موعد في Oui Dental، وما يفيد إحضاره.',
     steps: [
-      { title: 'حجز الموعد', text: 'عبر واتساب أو الهاتف أو استمارة الموقع. تؤكد لكم العيادة اليوم والساعة.' },
+      { title: 'حجز الموعد', text: 'عبر الإنترنت باختيار موعد متاح، أو عبر الهاتف.' },
       { title: 'الاستقبال', text: 'احضروا قبل الموعد ببضع دقائق. نطرح عليكم بعض الأسئلة عن صحتكم وأدويتكم.' },
       { title: 'الفحص والشرح', text: 'يفحص الطبيب أسنانكم ولثتكم، ويجري أشعة عند الحاجة، ثم يشرح لكم ما يلاحظه.' },
       { title: 'خطة العلاج', text: 'تغادرون ومعكم الخيارات الممكنة وتكلفتها، وتأخذون وقتكم في اتخاذ القرار.' },
