@@ -2,6 +2,7 @@
 import Base from '../layouts/Base.astro';
 import PageHead from '../components/PageHead.astro';
 import Icon from '../components/Icon.astro';
+import BookingForm from '../components/BookingForm.astro';
 import { t, type Lang } from '../i18n/ui';
 import { clinic } from '../config';
 
@@ -23,6 +24,15 @@ const L = fr
 <Base lang={lang} path="/rendez-vous" title={title} description={description}>
   <PageHead lang={lang} title={title} lede={lede} />
   {/* data-own-actions : la barre d'actions mobile ne recouvre pas le calendrier */}
+  {clinic.bookingApi ? (
+    <div class="wrap booking">
+      <BookingForm lang={lang} />
+      <div class="info">
+        <p>{L.call} <a href={`tel:${clinic.phone.tel}`} dir="ltr">{clinic.phone.display}</a></p>
+        <p><strong>{s.emergency.title}</strong> {s.emergency.text}</p>
+      </div>
+    </div>
+  ) : (
   <div class="wrap booking" data-own-actions>
     <div class="frame">
       <iframe title={L.frame} src={`${clinic.bookingUrl}?gv=true&hl=${lang}`} loading="eager"></iframe>
@@ -34,6 +44,7 @@ const L = fr
       <p><strong>{s.emergency.title}</strong> {s.emergency.text}</p>
     </div>
   </div>
+  )}
 </Base>
 
 <style>
