@@ -33,7 +33,7 @@ const L = fr
       msgHello: 'Bonjour Oui Dental, j’ai réservé un rendez-vous sur le site.',
       msgReason: 'Soin', msgDay: 'Jour', msgMoment: 'Moment', msgName: 'Nom', msgPhone: 'Téléphone', msgNote: 'Précisions',
       next: 'Continuer', back: 'Retour', stepOf: 'Étape {i} sur {n}', send: 'Confirmer',
-      time: 'Heure', pickDate: 'Choisissez d’abord un jour.', loading: 'Recherche des créneaux libres…', none: 'Aucun créneau libre ce jour. Choisissez un autre jour.', errSlot: 'Choisissez un jour et une heure.', taken: 'Ce créneau vient d’être pris. Choisissez-en un autre.', limit: 'Ce numéro a déjà deux rendez-vous à venir. Appelez la clinique.', failed: 'La réservation n’a pas pu être enregistrée. Réessayez ou appelez la clinique.', sending: 'Enregistrement…', whatsappBtn: 'Envoyer le message WhatsApp', msgTime: 'Heure',
+      time: 'Heure', pickDate: 'Choisissez d’abord un jour.', loading: 'Recherche des créneaux libres…', none: 'Aucun créneau libre ce jour. Choisissez un autre jour.', errSlot: 'Choisissez un jour et une heure.', taken: 'Ce créneau vient d’être pris. Choisissez-en un autre.', limit: 'Ce numéro a déjà deux rendez-vous à venir. Appelez la clinique.', failed: 'La réservation n’a pas pu être enregistrée. Réessayez ou appelez la clinique.', sending: 'Enregistrement…', busy: 'déjà pris', closedDay: 'La clinique est fermée ce jour. Choisissez un autre jour.', whatsappBtn: 'Envoyer le message WhatsApp', msgTime: 'Heure',
     }
   : {
       step1: 'لأي علاج؟', step2: 'متى تفضلون المجيء؟', step3: 'معلوماتكم',
@@ -49,10 +49,10 @@ const L = fr
       msgHello: 'السلام عليكم Oui Dental، حجزت موعدًا عبر الموقع.',
       msgReason: 'العلاج', msgDay: 'اليوم', msgMoment: 'الفترة', msgName: 'الاسم', msgPhone: 'الهاتف', msgNote: 'تفاصيل',
       next: 'متابعة', back: 'رجوع', stepOf: 'الخطوة {i} من {n}', send: 'تأكيد',
-      time: 'الساعة', pickDate: 'اختاروا اليوم أولًا.', loading: 'جارٍ البحث عن المواعيد المتاحة…', none: 'لا يوجد موعد متاح في هذا اليوم. اختاروا يومًا آخر.', errSlot: 'اختاروا اليوم والساعة.', taken: 'تم حجز هذا الموعد للتو. اختاروا موعدًا آخر.', limit: 'لهذا الرقم موعدان قادمان بالفعل. اتصلوا بالعيادة.', failed: 'تعذّر تسجيل الموعد. أعيدوا المحاولة أو اتصلوا بالعيادة.', sending: 'جارٍ التسجيل…', whatsappBtn: 'إرسال رسالة واتساب', msgTime: 'الساعة',
+      time: 'الساعة', pickDate: 'اختاروا اليوم أولًا.', loading: 'جارٍ البحث عن المواعيد المتاحة…', none: 'لا يوجد موعد متاح في هذا اليوم. اختاروا يومًا آخر.', errSlot: 'اختاروا اليوم والساعة.', taken: 'تم حجز هذا الموعد للتو. اختاروا موعدًا آخر.', limit: 'لهذا الرقم موعدان قادمان بالفعل. اتصلوا بالعيادة.', failed: 'تعذّر تسجيل الموعد. أعيدوا المحاولة أو اتصلوا بالعيادة.', sending: 'جارٍ التسجيل…', busy: 'محجوز', closedDay: 'العيادة مغلقة في هذا اليوم. اختاروا يومًا آخر.', whatsappBtn: 'إرسال رسالة واتساب', msgTime: 'الساعة',
     };
 ---
-<form class="booking" novalidate data-booking data-own-actions data-wa={clinic.whatsapp} data-api={clinic.bookingApi} data-l={JSON.stringify(L)}>
+<form class="booking" novalidate data-booking data-own-actions data-wa={clinic.whatsapp} data-api={clinic.bookingApi} data-hours={JSON.stringify(clinic.hours)} data-l={JSON.stringify(L)}>
   <div class="progress phone-only" data-progress>
     <p class="progress-text" aria-live="polite" data-progress-text></p>
     <span class="track" aria-hidden="true"><span class="fill" data-fill></span></span>
@@ -204,7 +204,7 @@ const L = fr
   .slots :global(span) { display: grid; place-items: center; min-height: 2.75rem; border: 1.5px solid var(--line); border-radius: var(--radius-s); cursor: pointer; font-variant-numeric: tabular-nums; }
   .slots :global(input:checked + span) { background: var(--navy); border-color: var(--navy); color: var(--white); }
   .slots :global(input:focus-visible + span) { outline: 3px solid var(--navy); outline-offset: 2px; }
-  .status .btn { justify-self: start; }
+  .slots :global(input:disabled + span) { cursor: not-allowed; background: var(--mist); border-color: var(--mist); color: var(--ink-soft); text-decoration: line-through; text-decoration-thickness: 2px; }
 
   /* Écran de réussite : il remplace le formulaire */
   .booking.is-done > :not(.done) { display: none; }
@@ -266,16 +266,33 @@ const L = fr
     const slotMsg = form.querySelector<HTMLElement>('[data-slot-msg]')!;
     const fail = form.querySelector<HTMLElement>('[data-fail]')!;
     const slotOk = () => !!d.value && !!form.querySelector('input[name="time"]:checked');
-    const paint = (list: string[]) => {
-      slots.replaceChildren(...list.map((time) => {
+    const hours: { day: number; open: string | null; close: string | null }[] = JSON.parse(form.dataset.hours!);
+    // Tous les créneaux de la journée (30 min), sans ceux qui sont déjà passés à Oran
+    const daySlots = (date: string) => {
+      const h = hours.find((x) => x.day === new Date(date + 'T12:00').getDay());
+      if (!h?.open || !h.close) return [];
+      const mins = (v: string) => Number(v.slice(0, 2)) * 60 + Number(v.slice(3));
+      const out: string[] = [];
+      for (let m = mins(h.open); m + 30 <= mins(h.close); m += 30) {
+        const time = `${String(Math.floor(m / 60)).padStart(2, '0')}:${String(m % 60).padStart(2, '0')}`;
+        if (new Date(`${date}T${time}:00+01:00`).getTime() > Date.now()) out.push(time);
+      }
+      return out;
+    };
+    // Les créneaux pris restent visibles, barrés et impossibles à choisir
+    const paint = (free: string[]) => {
+      const all = daySlots(d.value);
+      slots.replaceChildren(...all.map((time) => {
+        const taken = !free.includes(time);
         const label = document.createElement('label');
         const input = document.createElement('input');
-        input.type = 'radio'; input.name = 'time'; input.value = time;
+        input.type = 'radio'; input.name = 'time'; input.value = time; input.disabled = taken;
+        if (taken) input.setAttribute('aria-label', `${time}, ${L.busy}`);
         const span = document.createElement('span'); span.textContent = time;
         label.append(input, span);
         return label;
       }));
-      slotMsg.textContent = list.length ? '' : L.none;
+      slotMsg.textContent = !all.length ? L.closedDay : all.some((x) => free.includes(x)) ? '' : L.none;
     };
     const load = async () => {
       const day = d.value;
